@@ -4,7 +4,10 @@ from pydantic import BaseModel
 from typing import Optional
 import os
 import pickle
+import sqlite3
+from datetime import datetime
 import numpy as np
+import pandas as pd
 
 from src.data_loader import load_m5_product_demand
 from src.supplier import Supplier
@@ -280,6 +283,260 @@ def get_recovery_frontier(request: RecoveryFrontierRequest):
         
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+# ==========================================================================
+# Inventory Risk Alert & Monitoring Dashboard Endpoints (Additive)
+# ==========================================================================
+
+_M5_VELOCITY_CACHE = {}
+
+
+def _get_m5_velocity_map(skus: list[str]) -> dict[str, float]:
+    """Loads 30-day average daily demand from M5 CSV once and caches per SKU."""
+    missing = [s for s in skus if s not in _M5_VELOCITY_CACHE]
+    if not missing:
+        return {s: _M5_VELOCITY_CACHE.get(s, 0.0) for s in skus}
+
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    data_path = os.path.join(base_dir, "data", "raw", "sales_train_evaluation.csv")
+    if os.path.exists(data_path):
+        try:
+            header_cols = list(pd.read_csv(data_path, nrows=0).columns)
+            day_cols = sorted(
+                [c for c in header_cols if c.startswith("d_")],
+                key=lambda x: int(x.split("_")[1]),
+            )[-30:]
+            df = pd.read_csv(data_path, usecols=["id"] + day_cols)
+            matched = df[df["id"].isin(missing)]
+            for _, row in matched.iterrows():
+                _M5_VELOCITY_CACHE[row["id"]] = round(float(row[day_cols].mean()), 2)
+        except Exception:
+            pass
+
+    for s in missing:
+        if s not in _M5_VELOCITY_CACHE:
+            _M5_VELOCITY_CACHE[s] = 0.0
+
+    return {s: _M5_VELOCITY_CACHE.get(s, 0.0) for s in skus}
+
+
+def _parse_store_location(sku: str) -> str:
+    parts = (sku or "").split("_")
+    if len(parts) >= 5:
+        return f"Store {parts[3]}_{parts[4]}"
+    return "Main Warehouse"
+
+
+class RiskCommentRequest(BaseModel):
+    comment: str
+
+
+class PurchaseRequestCreate(BaseModel):
+    sku: str
+    item_name: str
+    quantity: int
+    supplier_choice: str
+    estimated_cost: float
+    comment: Optional[str] = ""
+
+
+@app.get("/api/risk-dashboard")
+def get_risk_dashboard():
+    conn = get_db_connection()
+    items = [dict(row) for row in conn.execute("SELECT * FROM inventory").fetchall()]
+    notes_rows = conn.execute("SELECT * FROM risk_alert_notes").fetchall()
+    notes_map = {r["sku"]: dict(r) for r in notes_rows}
+    pr_rows = [
+        dict(row)
+        for row in conn.execute(
+            "SELECT * FROM purchase_requests ORDER BY id DESC LIMIT 50"
+        ).fetchall()
+    ]
+
+    velocity_map = _get_m5_velocity_map([i["sku"] for i in items])
+    now_iso = datetime.now().strftime("%Y-%m-%d %H:%M")
+
+    severity_rank = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3}
+    enriched_items = []
+    regular_unit_price = 8.0
+    express_unit_price = 18.0
+
+    for item in items:
+        sku = item["sku"]
+        on_hand = int(item.get("on_hand_stock") or 0)
+        reorder_pt = int(item.get("reorder_point") or 0)
+        safety_stk = int(item.get("safety_stock") or 0)
+        order_qty = int(item.get("order_quantity") or 100)
+
+        avg_daily = velocity_map.get(sku, 0.0)
+        days_of_cover = round(on_hand / avg_daily, 1) if avg_daily > 0 else None
+
+        if avg_daily >= 3.0:
+            velocity_label = "Fast-Moving"
+        elif avg_daily >= 0.3:
+            velocity_label = "Steady"
+        else:
+            velocity_label = "Non-Moving"
+
+        # Classify risk type & 4-tier severity (Critical, High, Medium, Low)
+        if on_hand <= safety_stk:
+            severity = "Critical"
+            risk_type = "Stockout Risk"
+            suggested_qty = max(order_qty, (reorder_pt - on_hand) + safety_stk)
+            recommended_action = (
+                f"Expedite {suggested_qty} units immediately (80% Regular + 20% Express Backup, 2d lead time) to avoid stockout."
+            )
+        elif on_hand <= reorder_pt:
+            severity = "High"
+            risk_type = "Low Stock"
+            suggested_qty = max(order_qty, reorder_pt - on_hand + safety_stk)
+            recommended_action = (
+                f"Create Purchase Request for {suggested_qty} units via Dual-Source split (Regular 7d + Express 2d buffer)."
+            )
+        elif days_of_cover is not None and days_of_cover < 7.0 and avg_daily >= 3.0:
+            severity = "High"
+            risk_type = "Delivery Delay Risk"
+            suggested_qty = order_qty
+            recommended_action = (
+                f"Fast-moving SKU has only {days_of_cover} days of cover (< 7d regular lead time). Prepare Express Backup order."
+            )
+        elif on_hand >= max(reorder_pt * 2.2, 450) and avg_daily < 1.0:
+            severity = "Medium"
+            risk_type = "Overstock / Non-Moving"
+            suggested_qty = 0
+            recommended_action = (
+                "Pause regular reorders and review slow-moving inventory to reduce daily holding cost."
+            )
+        else:
+            severity = "Low"
+            risk_type = "Healthy"
+            suggested_qty = 0
+            recommended_action = "Stock levels are healthy. No immediate purchase needed."
+
+        # Track when active risk started in SQLite
+        note_entry = notes_map.get(sku)
+        if severity != "Low":
+            if not note_entry:
+                conn.execute(
+                    "INSERT INTO risk_alert_notes (sku, started_at, comment, updated_at) VALUES (?, ?, ?, ?)",
+                    (sku, now_iso, "", now_iso),
+                )
+                started_at = now_iso
+                comment = ""
+            else:
+                started_at = note_entry["started_at"]
+                comment = note_entry.get("comment") or ""
+        else:
+            started_at = None
+            comment = note_entry.get("comment") if note_entry else ""
+
+        est_regular_cost = round(suggested_qty * regular_unit_price, 2)
+        est_dual_cost = round((suggested_qty * 0.8 * regular_unit_price) + (suggested_qty * 0.2 * express_unit_price), 2)
+        est_express_cost = round(suggested_qty * express_unit_price, 2)
+
+        enriched_items.append({
+            **item,
+            "location": _parse_store_location(sku),
+            "unit_price": regular_unit_price,
+            "express_unit_price": express_unit_price,
+            "avg_daily_demand": avg_daily,
+            "days_of_cover": days_of_cover,
+            "velocity_label": velocity_label,
+            "severity": severity,
+            "risk_type": risk_type,
+            "suggested_reorder_qty": suggested_qty,
+            "estimated_regular_cost": est_regular_cost,
+            "estimated_dual_cost": est_dual_cost,
+            "estimated_express_cost": est_express_cost,
+            "recommended_action": recommended_action,
+            "started_at": started_at,
+            "comment": comment,
+        })
+
+    conn.commit()
+    conn.close()
+
+    enriched_items.sort(key=lambda x: (severity_rank[x["severity"]], x["on_hand_stock"]))
+
+    critical_count = sum(1 for x in enriched_items if x["severity"] == "Critical")
+    high_count = sum(1 for x in enriched_items if x["severity"] == "High")
+    medium_count = sum(1 for x in enriched_items if x["severity"] == "Medium")
+    low_count = sum(1 for x in enriched_items if x["severity"] == "Low")
+    non_moving_count = sum(1 for x in enriched_items if x["velocity_label"] == "Non-Moving")
+    fast_moving_count = sum(1 for x in enriched_items if x["velocity_label"] == "Fast-Moving")
+    upcoming_critical_spend = round(
+        sum(x["estimated_dual_cost"] for x in enriched_items if x["severity"] in ("Critical", "High")),
+        2,
+    )
+    pending_pr_count = sum(1 for pr in pr_rows if pr["status"] == "Pending")
+
+    return {
+        "summary": {
+            "total_skus": len(enriched_items),
+            "critical_count": critical_count,
+            "high_count": high_count,
+            "medium_count": medium_count,
+            "low_count": low_count,
+            "non_moving_count": non_moving_count,
+            "fast_moving_count": fast_moving_count,
+            "upcoming_critical_spend": upcoming_critical_spend,
+            "pending_pr_count": pending_pr_count,
+        },
+        "items": enriched_items,
+        "purchase_requests": pr_rows,
+    }
+
+
+@app.post("/api/risk-alerts/{sku}/comment")
+def save_risk_comment(sku: str, req: RiskCommentRequest):
+    conn = get_db_connection()
+    now_iso = datetime.now().strftime("%Y-%m-%d %H:%M")
+    existing = conn.execute("SELECT sku FROM risk_alert_notes WHERE sku=?", (sku,)).fetchone()
+    if existing:
+        conn.execute(
+            "UPDATE risk_alert_notes SET comment=?, updated_at=? WHERE sku=?",
+            (req.comment, now_iso, sku),
+        )
+    else:
+        conn.execute(
+            "INSERT INTO risk_alert_notes (sku, started_at, comment, updated_at) VALUES (?, ?, ?, ?)",
+            (sku, now_iso, req.comment, now_iso),
+        )
+    conn.commit()
+    conn.close()
+    return {"status": "success", "comment": req.comment, "updated_at": now_iso}
+
+
+@app.post("/api/purchase-requests")
+def create_purchase_request(req: PurchaseRequestCreate):
+    conn = get_db_connection()
+    now_iso = datetime.now().strftime("%Y-%m-%d %H:%M")
+    cursor = conn.cursor()
+    cursor.execute(
+        """
+        INSERT INTO purchase_requests (sku, item_name, quantity, supplier_choice, estimated_cost, status, comment, created_at)
+        VALUES (?, ?, ?, ?, ?, 'Pending', ?, ?)
+        """,
+        (req.sku, req.item_name, req.quantity, req.supplier_choice, req.estimated_cost, req.comment or "", now_iso),
+    )
+    new_id = cursor.lastrowid
+    conn.commit()
+    conn.close()
+    return {"status": "success", "id": new_id, "created_at": now_iso}
+
+
+@app.patch("/api/purchase-requests/{pr_id}/approve")
+def approve_purchase_request(pr_id: int):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("UPDATE purchase_requests SET status='Approved' WHERE id=?", (pr_id,))
+    conn.commit()
+    if cursor.rowcount == 0:
+        conn.close()
+        raise HTTPException(status_code=404, detail="Purchase request not found")
+    conn.close()
+    return {"status": "success", "message": "Purchase request approved"}
+
 
 if __name__ == "__main__":
     import uvicorn

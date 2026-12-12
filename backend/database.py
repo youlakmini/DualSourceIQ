@@ -35,6 +35,30 @@ def init_db():
         ('HOBBIES_1_001_CA_1', 'Hobbies Item 1', 100, 50, 100, 0.10, 5.00),
         ('FOODS_3_827_CA_1', 'Foods Item 827', 250, 100, 200, 0.05, 10.00)
         ''')
+
+    # Additive tables for Inventory Risk Alert & Monitoring Dashboard
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS risk_alert_notes (
+        sku TEXT PRIMARY KEY,
+        started_at TEXT NOT NULL,
+        comment TEXT DEFAULT '',
+        updated_at TEXT
+    )
+    ''')
+
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS purchase_requests (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        sku TEXT NOT NULL,
+        item_name TEXT NOT NULL,
+        quantity INTEGER NOT NULL,
+        supplier_choice TEXT NOT NULL,
+        estimated_cost REAL NOT NULL,
+        status TEXT DEFAULT 'Pending',
+        comment TEXT DEFAULT '',
+        created_at TEXT NOT NULL
+    )
+    ''')
         
     conn.commit()
     conn.close()

@@ -543,7 +543,7 @@ function App() {
           <div className="page-header-row">
             <div>
               <h1 className="page-title">
-                {activeTab === 'dashboard' && 'Inventory Overview'}
+                {activeTab === 'dashboard' && 'Inventory Risk Alert & Monitoring Dashboard'}
                 {activeTab === 'inventory' && 'Inventory Data'}
                 {activeTab === 'simulation' && 'Supplier Parameters & Risk Simulation'}
                 {activeTab === 'whatif' && 'What-If Scenario Analysis'}
@@ -566,7 +566,16 @@ function App() {
 
           {/* Tab Views */}
           {activeTab === 'dashboard' && (
-            <DashboardView setActiveTab={setActiveTab} inventory={inventory} />
+            <DashboardView
+              setActiveTab={setActiveTab}
+              inventory={inventory}
+              onNotify={pushNotification}
+              onAccelerateTo={(tab, sku) => {
+                if (tab === 'whatif' && sku) setWhatIfParams((p) => ({ ...p, sku }));
+                if (tab === 'simulation' && sku) setSimParams((p) => ({ ...p, sku }));
+                setActiveTab(tab);
+              }}
+            />
           )}
 
           {activeTab === 'inventory' && (

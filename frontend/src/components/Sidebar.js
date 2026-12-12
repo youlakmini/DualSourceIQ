@@ -12,7 +12,7 @@ import {
 
 function Sidebar({ activeTab, setActiveTab }) {
   const navItems = [
-    { id: 'dashboard', label: 'Overview', icon: <DashboardIcon /> },
+    { id: 'dashboard', label: 'Risk Dashboard', icon: <DashboardIcon /> },
     { id: 'inventory', label: 'Inventory Data', icon: <BoxIcon /> },
     { id: 'simulation', label: 'Supplier Parameters', icon: <UsersIcon /> },
     { id: 'forecast', label: 'Demand Forecast', icon: <TrendingIcon /> },

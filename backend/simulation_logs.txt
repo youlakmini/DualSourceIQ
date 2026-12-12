@@ -1,397 +1,397 @@
 === PLAN: 100% Regular / 0% Emergency ===
 
 Simulation 1 (365 Days)
-Total Yearly Demand = 590 units
+Total Yearly Demand = 562 units
 Max Delay for Regular Supplier = 19 days
-→ Stockout occurred (Fill Rate: 66.10%)
-→ Total Cost = $75,961.80
+→ Stockout occurred (Fill Rate: 69.04%)
+→ Total Cost = $76,679.00
 
 Simulation 2 (365 Days)
-Total Yearly Demand = 519 units
-Max Delay for Regular Supplier = 24 days
-→ Stockout occurred (Fill Rate: 70.13%)
-→ Total Cost = $68,406.40
+Total Yearly Demand = 629 units
+Max Delay for Regular Supplier = 20 days
+→ Stockout occurred (Fill Rate: 64.39%)
+→ Total Cost = $86,021.00
 
 Simulation 3 (365 Days)
-Total Yearly Demand = 530 units
-Max Delay for Regular Supplier = 23 days
-→ Stockout occurred (Fill Rate: 75.28%)
-→ Total Cost = $44,098.20
+Total Yearly Demand = 567 units
+Max Delay for Regular Supplier = 25 days
+→ Stockout occurred (Fill Rate: 62.26%)
+→ Total Cost = $101,238.40
 
 Simulation 4 (365 Days)
-Total Yearly Demand = 580 units
-Max Delay for Regular Supplier = 25 days
-→ Stockout occurred (Fill Rate: 62.24%)
-→ Total Cost = $90,466.80
+Total Yearly Demand = 518 units
+Max Delay for Regular Supplier = 27 days
+→ Stockout occurred (Fill Rate: 74.13%)
+→ Total Cost = $56,592.40
 
 Simulation 5 (365 Days)
-Total Yearly Demand = 509 units
-Max Delay for Regular Supplier = 18 days
-→ Stockout occurred (Fill Rate: 82.51%)
-→ Total Cost = $29,261.20
+Total Yearly Demand = 546 units
+Max Delay for Regular Supplier = 24 days
+→ Stockout occurred (Fill Rate: 71.06%)
+→ Total Cost = $67,553.80
 
 === PLAN: 90% Regular / 9% Emergency ===
 
 Simulation 1 (365 Days)
-Total Yearly Demand = 574 units
-Max Delay for Regular Supplier = 23 days
-Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 81.18%)
-→ Total Cost = $39,303.80
-
-Simulation 2 (365 Days)
-Total Yearly Demand = 601 units
-Max Delay for Regular Supplier = 25 days
-Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 79.37%)
-→ Total Cost = $47,058.80
-
-Simulation 3 (365 Days)
-Total Yearly Demand = 536 units
+Total Yearly Demand = 598 units
 Max Delay for Regular Supplier = 20 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 72.95%)
-→ Total Cost = $42,027.60
+→ Stockout occurred (Fill Rate: 74.25%)
+→ Total Cost = $48,488.60
 
-Simulation 4 (365 Days)
+Simulation 2 (365 Days)
 Total Yearly Demand = 583 units
+Max Delay for Regular Supplier = 19 days
+Max Delay for Emergency Supplier = 2.0 days
+→ Stockout occurred (Fill Rate: 84.91%)
+→ Total Cost = $25,232.80
+
+Simulation 3 (365 Days)
+Total Yearly Demand = 574 units
 Max Delay for Regular Supplier = 21 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 73.58%)
-→ Total Cost = $50,733.00
+→ Stockout occurred (Fill Rate: 65.33%)
+→ Total Cost = $77,440.40
+
+Simulation 4 (365 Days)
+Total Yearly Demand = 546 units
+Max Delay for Regular Supplier = 22 days
+Max Delay for Emergency Supplier = 2.0 days
+→ Stockout occurred (Fill Rate: 83.88%)
+→ Total Cost = $27,562.60
 
 Simulation 5 (365 Days)
-Total Yearly Demand = 590 units
-Max Delay for Regular Supplier = 18 days
+Total Yearly Demand = 549 units
+Max Delay for Regular Supplier = 24 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 84.24%)
-→ Total Cost = $28,082.00
+→ Stockout occurred (Fill Rate: 84.70%)
+→ Total Cost = $26,709.00
 
 === PLAN: 80% Regular / 19% Emergency ===
 
 Simulation 1 (365 Days)
-Total Yearly Demand = 562 units
-Max Delay for Regular Supplier = 23 days
+Total Yearly Demand = 612 units
+Max Delay for Regular Supplier = 19 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 83.63%)
-→ Total Cost = $30,587.80
+→ Stockout occurred (Fill Rate: 76.80%)
+→ Total Cost = $38,553.40
 
 Simulation 2 (365 Days)
-Total Yearly Demand = 525 units
-Max Delay for Regular Supplier = 24 days
+Total Yearly Demand = 508 units
+Max Delay for Regular Supplier = 18 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 87.62%)
-→ Total Cost = $20,193.40
+→ Stockout occurred (Fill Rate: 91.73%)
+→ Total Cost = $15,495.00
 
 Simulation 3 (365 Days)
-Total Yearly Demand = 541 units
-Max Delay for Regular Supplier = 16 days
+Total Yearly Demand = 632 units
+Max Delay for Regular Supplier = 20 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 95.01%)
-→ Total Cost = $9,096.60
+→ Stockout occurred (Fill Rate: 80.54%)
+→ Total Cost = $38,958.20
 
 Simulation 4 (365 Days)
-Total Yearly Demand = 626 units
-Max Delay for Regular Supplier = 23 days
+Total Yearly Demand = 530 units
+Max Delay for Regular Supplier = 22 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 78.12%)
-→ Total Cost = $40,376.00
+→ Stockout occurred (Fill Rate: 84.15%)
+→ Total Cost = $25,073.40
 
 Simulation 5 (365 Days)
-Total Yearly Demand = 562 units
-Max Delay for Regular Supplier = 29 days
+Total Yearly Demand = 590 units
+Max Delay for Regular Supplier = 21 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 76.16%)
-→ Total Cost = $52,870.40
+→ Stockout occurred (Fill Rate: 83.73%)
+→ Total Cost = $32,274.20
 
 === PLAN: 70% Regular / 30% Emergency ===
 
 Simulation 1 (365 Days)
-Total Yearly Demand = 538 units
-Max Delay for Regular Supplier = 22 days
+Total Yearly Demand = 565 units
+Max Delay for Regular Supplier = 25 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 95.35%)
-→ Total Cost = $13,815.60
+→ Stockout occurred (Fill Rate: 87.61%)
+→ Total Cost = $24,156.60
 
 Simulation 2 (365 Days)
-Total Yearly Demand = 531 units
-Max Delay for Regular Supplier = 20 days
+Total Yearly Demand = 555 units
+Max Delay for Regular Supplier = 18 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 92.28%)
-→ Total Cost = $15,191.60
+→ Stockout occurred (Fill Rate: 92.97%)
+→ Total Cost = $11,906.40
 
 Simulation 3 (365 Days)
-Total Yearly Demand = 588 units
-Max Delay for Regular Supplier = 24 days
+Total Yearly Demand = 532 units
+Max Delay for Regular Supplier = 19 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 82.65%)
-→ Total Cost = $27,215.60
+→ Stockout occurred (Fill Rate: 91.35%)
+→ Total Cost = $17,295.60
 
 Simulation 4 (365 Days)
-Total Yearly Demand = 608 units
-Max Delay for Regular Supplier = 21 days
+Total Yearly Demand = 551 units
+Max Delay for Regular Supplier = 18 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 82.73%)
-→ Total Cost = $27,272.80
+→ Stockout occurred (Fill Rate: 93.47%)
+→ Total Cost = $11,913.40
 
 Simulation 5 (365 Days)
-Total Yearly Demand = 529 units
-Max Delay for Regular Supplier = 23 days
+Total Yearly Demand = 569 units
+Max Delay for Regular Supplier = 20 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 93.57%)
-→ Total Cost = $15,098.60
+→ Stockout occurred (Fill Rate: 89.81%)
+→ Total Cost = $16,616.40
 
 === PLAN: 60% Regular / 40% Emergency ===
 
 Simulation 1 (365 Days)
-Total Yearly Demand = 513 units
-Max Delay for Regular Supplier = 21 days
-Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 98.25%)
-→ Total Cost = $7,913.60
-
-Simulation 2 (365 Days)
-Total Yearly Demand = 590 units
-Max Delay for Regular Supplier = 22 days
-Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 86.78%)
-→ Total Cost = $22,520.80
-
-Simulation 3 (365 Days)
-Total Yearly Demand = 565 units
-Max Delay for Regular Supplier = 17 days
-Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 98.23%)
-→ Total Cost = $8,420.00
-
-Simulation 4 (365 Days)
-Total Yearly Demand = 541 units
-Max Delay for Regular Supplier = 21 days
-Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 99.82%)
-→ Total Cost = $7,334.00
-
-Simulation 5 (365 Days)
-Total Yearly Demand = 604 units
+Total Yearly Demand = 575 units
 Max Delay for Regular Supplier = 25 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 89.24%)
-→ Total Cost = $18,413.40
+→ Stockout occurred (Fill Rate: 98.43%)
+→ Total Cost = $8,664.80
+
+Simulation 2 (365 Days)
+Total Yearly Demand = 580 units
+Max Delay for Regular Supplier = 23 days
+Max Delay for Emergency Supplier = 2.0 days
+→ Stockout occurred (Fill Rate: 93.97%)
+→ Total Cost = $14,709.00
+
+Simulation 3 (365 Days)
+Total Yearly Demand = 526 units
+Max Delay for Regular Supplier = 20 days
+Max Delay for Emergency Supplier = 2.0 days
+→ Stockout occurred (Fill Rate: 98.10%)
+→ Total Cost = $8,320.00
+
+Simulation 4 (365 Days)
+Total Yearly Demand = 588 units
+Max Delay for Regular Supplier = 16 days
+Max Delay for Emergency Supplier = 2.0 days
+→ Stockout occurred (Fill Rate: 94.56%)
+→ Total Cost = $11,552.00
+
+Simulation 5 (365 Days)
+Total Yearly Demand = 571 units
+Max Delay for Regular Supplier = 21 days
+Max Delay for Emergency Supplier = 2.0 days
+→ Stockout occurred (Fill Rate: 93.35%)
+→ Total Cost = $16,188.20
 
 === PLAN: 50% Regular / 50% Emergency ===
 
 Simulation 1 (365 Days)
-Total Yearly Demand = 629 units
-Max Delay for Regular Supplier = 18 days
-Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 96.18%)
-→ Total Cost = $11,034.60
-
-Simulation 2 (365 Days)
-Total Yearly Demand = 593 units
-Max Delay for Regular Supplier = 21 days
-Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 96.80%)
-→ Total Cost = $11,123.20
-
-Simulation 3 (365 Days)
-Total Yearly Demand = 500 units
-Max Delay for Regular Supplier = 22 days
+Total Yearly Demand = 575 units
+Max Delay for Regular Supplier = 16 days
 Max Delay for Emergency Supplier = 2.0 days
 → No stockouts occurred (100% Fill Rate)
-→ Total Cost = $7,811.60
+→ Total Cost = $8,555.80
+
+Simulation 2 (365 Days)
+Total Yearly Demand = 535 units
+Max Delay for Regular Supplier = 18 days
+Max Delay for Emergency Supplier = 2.0 days
+→ Stockout occurred (Fill Rate: 99.81%)
+→ Total Cost = $8,016.80
+
+Simulation 3 (365 Days)
+Total Yearly Demand = 551 units
+Max Delay for Regular Supplier = 22 days
+Max Delay for Emergency Supplier = 2.0 days
+→ Stockout occurred (Fill Rate: 99.64%)
+→ Total Cost = $8,602.20
 
 Simulation 4 (365 Days)
-Total Yearly Demand = 579 units
-Max Delay for Regular Supplier = 25 days
+Total Yearly Demand = 619 units
+Max Delay for Regular Supplier = 23 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 93.96%)
-→ Total Cost = $15,882.20
+→ Stockout occurred (Fill Rate: 96.61%)
+→ Total Cost = $12,897.80
 
 Simulation 5 (365 Days)
-Total Yearly Demand = 627 units
-Max Delay for Regular Supplier = 20 days
+Total Yearly Demand = 536 units
+Max Delay for Regular Supplier = 22 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 93.94%)
-→ Total Cost = $14,456.20
+→ Stockout occurred (Fill Rate: 96.46%)
+→ Total Cost = $10,519.80
 
 === PLAN: 40% Regular / 60% Emergency ===
 
 Simulation 1 (365 Days)
-Total Yearly Demand = 545 units
-Max Delay for Regular Supplier = 20 days
+Total Yearly Demand = 582 units
+Max Delay for Regular Supplier = 24 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 98.17%)
-→ Total Cost = $9,869.60
+→ Stockout occurred (Fill Rate: 95.88%)
+→ Total Cost = $12,360.00
 
 Simulation 2 (365 Days)
-Total Yearly Demand = 514 units
-Max Delay for Regular Supplier = 22 days
+Total Yearly Demand = 565 units
+Max Delay for Regular Supplier = 27 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 99.22%)
-→ Total Cost = $8,542.40
+→ Stockout occurred (Fill Rate: 98.94%)
+→ Total Cost = $9,571.80
 
 Simulation 3 (365 Days)
-Total Yearly Demand = 525 units
-Max Delay for Regular Supplier = 25 days
+Total Yearly Demand = 555 units
+Max Delay for Regular Supplier = 21 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 98.86%)
-→ Total Cost = $8,766.60
+→ Stockout occurred (Fill Rate: 97.66%)
+→ Total Cost = $10,430.20
 
 Simulation 4 (365 Days)
-Total Yearly Demand = 599 units
-Max Delay for Regular Supplier = 23 days
+Total Yearly Demand = 541 units
+Max Delay for Regular Supplier = 22 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 97.16%)
-→ Total Cost = $12,851.40
+→ Stockout occurred (Fill Rate: 97.97%)
+→ Total Cost = $10,043.40
 
 Simulation 5 (365 Days)
-Total Yearly Demand = 512 units
-Max Delay for Regular Supplier = 18 days
+Total Yearly Demand = 583 units
+Max Delay for Regular Supplier = 22 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 97.85%)
-→ Total Cost = $9,522.60
+→ Stockout occurred (Fill Rate: 96.23%)
+→ Total Cost = $10,279.20
 
 === PLAN: 30% Regular / 70% Emergency ===
 
 Simulation 1 (365 Days)
-Total Yearly Demand = 578 units
-Max Delay for Regular Supplier = 20 days
+Total Yearly Demand = 533 units
+Max Delay for Regular Supplier = 17 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 99.65%)
-→ Total Cost = $9,684.80
+→ No stockouts occurred (100% Fill Rate)
+→ Total Cost = $8,756.80
 
 Simulation 2 (365 Days)
-Total Yearly Demand = 575 units
-Max Delay for Regular Supplier = 18 days
+Total Yearly Demand = 521 units
+Max Delay for Regular Supplier = 17 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 98.78%)
-→ Total Cost = $10,075.00
+→ Stockout occurred (Fill Rate: 99.42%)
+→ Total Cost = $9,026.40
 
 Simulation 3 (365 Days)
-Total Yearly Demand = 498 units
+Total Yearly Demand = 560 units
 Max Delay for Regular Supplier = 22 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 99.80%)
-→ Total Cost = $9,070.60
+→ Stockout occurred (Fill Rate: 99.64%)
+→ Total Cost = $9,627.20
 
 Simulation 4 (365 Days)
-Total Yearly Demand = 494 units
-Max Delay for Regular Supplier = 22 days
+Total Yearly Demand = 543 units
+Max Delay for Regular Supplier = 20 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 99.39%)
-→ Total Cost = $8,295.60
+→ Stockout occurred (Fill Rate: 99.26%)
+→ Total Cost = $8,990.00
 
 Simulation 5 (365 Days)
-Total Yearly Demand = 548 units
-Max Delay for Regular Supplier = 19 days
+Total Yearly Demand = 575 units
+Max Delay for Regular Supplier = 31 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 99.82%)
-→ Total Cost = $9,642.40
+→ Stockout occurred (Fill Rate: 94.78%)
+→ Total Cost = $12,568.60
 
 === PLAN: 20% Regular / 80% Emergency ===
 
 Simulation 1 (365 Days)
-Total Yearly Demand = 492 units
+Total Yearly Demand = 574 units
 Max Delay for Regular Supplier = 19 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 98.98%)
-→ Total Cost = $8,873.80
+→ Stockout occurred (Fill Rate: 99.65%)
+→ Total Cost = $10,249.20
 
 Simulation 2 (365 Days)
-Total Yearly Demand = 529 units
-Max Delay for Regular Supplier = 19 days
+Total Yearly Demand = 555 units
+Max Delay for Regular Supplier = 21 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 98.87%)
-→ Total Cost = $9,943.60
+→ Stockout occurred (Fill Rate: 98.02%)
+→ Total Cost = $11,274.20
 
 Simulation 3 (365 Days)
-Total Yearly Demand = 614 units
-Max Delay for Regular Supplier = 29 days
+Total Yearly Demand = 502 units
+Max Delay for Regular Supplier = 21 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 98.05%)
-→ Total Cost = $11,936.20
+→ Stockout occurred (Fill Rate: 98.61%)
+→ Total Cost = $9,711.40
 
 Simulation 4 (365 Days)
-Total Yearly Demand = 588 units
-Max Delay for Regular Supplier = 28 days
+Total Yearly Demand = 594 units
+Max Delay for Regular Supplier = 24 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 95.75%)
-→ Total Cost = $12,031.60
+→ Stockout occurred (Fill Rate: 99.16%)
+→ Total Cost = $10,477.00
 
 Simulation 5 (365 Days)
-Total Yearly Demand = 528 units
-Max Delay for Regular Supplier = 18 days
+Total Yearly Demand = 502 units
+Max Delay for Regular Supplier = 21 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 98.48%)
-→ Total Cost = $9,726.60
+→ Stockout occurred (Fill Rate: 99.80%)
+→ Total Cost = $9,524.40
 
 === PLAN: 10% Regular / 90% Emergency ===
 
 Simulation 1 (365 Days)
 Total Yearly Demand = 568 units
-Max Delay for Regular Supplier = 21 days
+Max Delay for Regular Supplier = 25 days
 Max Delay for Emergency Supplier = 2.0 days
 → Stockout occurred (Fill Rate: 98.77%)
-→ Total Cost = $11,006.00
+→ Total Cost = $11,201.20
 
 Simulation 2 (365 Days)
 Total Yearly Demand = 507 units
-Max Delay for Regular Supplier = 25 days
+Max Delay for Regular Supplier = 22 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 98.03%)
-→ Total Cost = $10,485.60
+→ Stockout occurred (Fill Rate: 99.80%)
+→ Total Cost = $10,185.00
 
 Simulation 3 (365 Days)
-Total Yearly Demand = 557 units
-Max Delay for Regular Supplier = 22 days
-Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 98.38%)
-→ Total Cost = $11,325.60
-
-Simulation 4 (365 Days)
-Total Yearly Demand = 537 units
+Total Yearly Demand = 565 units
 Max Delay for Regular Supplier = 21 days
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 99.81%)
-→ Total Cost = $10,031.20
+→ Stockout occurred (Fill Rate: 99.47%)
+→ Total Cost = $10,988.40
+
+Simulation 4 (365 Days)
+Total Yearly Demand = 558 units
+Max Delay for Regular Supplier = 24 days
+Max Delay for Emergency Supplier = 2.0 days
+→ Stockout occurred (Fill Rate: 99.82%)
+→ Total Cost = $10,986.40
 
 Simulation 5 (365 Days)
-Total Yearly Demand = 578 units
-Max Delay for Regular Supplier = 22 days
+Total Yearly Demand = 565 units
+Max Delay for Regular Supplier = 21 days
 Max Delay for Emergency Supplier = 2.0 days
-→ No stockouts occurred (100% Fill Rate)
-→ Total Cost = $10,843.20
+→ Stockout occurred (Fill Rate: 99.47%)
+→ Total Cost = $10,799.20
 
 === PLAN: 0% Regular / 100% Emergency ===
 
 Simulation 1 (365 Days)
-Total Yearly Demand = 545 units
+Total Yearly Demand = 534 units
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 98.72%)
-→ Total Cost = $11,633.60
+→ Stockout occurred (Fill Rate: 98.69%)
+→ Total Cost = $10,994.20
 
 Simulation 2 (365 Days)
-Total Yearly Demand = 621 units
+Total Yearly Demand = 558 units
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 99.03%)
-→ Total Cost = $12,583.20
+→ Stockout occurred (Fill Rate: 99.82%)
+→ Total Cost = $11,521.40
 
 Simulation 3 (365 Days)
-Total Yearly Demand = 569 units
+Total Yearly Demand = 564 units
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 98.07%)
-→ Total Cost = $12,247.00
+→ Stockout occurred (Fill Rate: 99.82%)
+→ Total Cost = $11,649.00
 
 Simulation 4 (365 Days)
-Total Yearly Demand = 542 units
+Total Yearly Demand = 547 units
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 99.45%)
-→ Total Cost = $10,571.00
+→ Stockout occurred (Fill Rate: 99.63%)
+→ Total Cost = $11,523.40
 
 Simulation 5 (365 Days)
-Total Yearly Demand = 607 units
+Total Yearly Demand = 518 units
 Max Delay for Emergency Supplier = 2.0 days
-→ Stockout occurred (Fill Rate: 98.85%)
-→ Total Cost = $12,724.00
+→ Stockout occurred (Fill Rate: 99.03%)
+→ Total Cost = $10,940.60
 

@@ -84,6 +84,16 @@ function App() {
     }
   });
 
+  // Recovery Frontier Interactive 4-Step Chart Explainer State
+  const [frontierGuideStep, setFrontierGuideStep] = useState(null);
+  const [frontierContext, setFrontierContext] = useState(null);
+
+  useEffect(() => {
+    if (activeTab !== 'rsrf' && frontierGuideStep !== null) {
+      setFrontierGuideStep(null);
+    }
+  }, [activeTab, frontierGuideStep]);
+
   const handleCloseTour = useCallback(() => {
     setShowTour(false);
     try {
@@ -608,7 +618,13 @@ function App() {
           )}
 
           {activeTab === 'rsrf' && (
-            <RecoveryFrontierView inventory={inventory} onNotify={pushNotification} />
+            <RecoveryFrontierView
+              inventory={inventory}
+              onNotify={pushNotification}
+              guideStep={frontierGuideStep}
+              setGuideStep={setFrontierGuideStep}
+              onContextChange={setFrontierContext}
+            />
           )}
 
           {activeTab === 'forecast' && (
@@ -621,11 +637,14 @@ function App() {
         </main>
       </div>
 
-      {/* Opti the Warehouse Bot - Interactive Mascot & Supply Assistant */}
+      {/* Opti the Matcha Parcel Buddy - Interactive Guide & Chart Explainer */}
       <OptiMascot
         activeTab={activeTab}
         simLoading={simLoading || whatIfLoading}
         onStartTour={() => setShowTour(true)}
+        frontierGuideStep={frontierGuideStep}
+        setFrontierGuideStep={setFrontierGuideStep}
+        frontierContext={frontierContext}
       />
 
       {/* Simple Guided Tour Pointer */}

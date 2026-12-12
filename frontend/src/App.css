@@ -1303,3 +1303,56 @@ body {
 .tour-btn-ghost:hover {
   color: var(--text-primary);
 }
+
+/* ==========================================================================
+   Recovery Frontier Interactive Explainer Styles
+   ========================================================================== */
+
+.explain-chart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3.5px 10px;
+  border-radius: 999px;
+  background-color: var(--cream-subtle);
+  border: 1.5px solid var(--matcha-border);
+  border-bottom: 2px solid #aec8ac;
+  color: var(--matcha-primary);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.explain-chart-btn:hover:not(:disabled) {
+  background-color: var(--matcha-tint);
+}
+
+.explain-chart-btn.active {
+  background-color: var(--matcha-primary);
+  border-color: var(--matcha-lip);
+  color: #ffffff;
+}
+
+.explain-chart-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rsrf-pulse-ring {
+  animation: rsrfPulse 1.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes rsrfPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.35;
+  }
+}

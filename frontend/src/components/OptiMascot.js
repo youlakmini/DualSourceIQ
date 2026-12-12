@@ -2,13 +2,26 @@ import React, { useState, useEffect } from 'react';
 
 /**
  * Opti — Cozy Matcha Parcel Buddy (collapsible, flat-pastel SVG helper)
- * Starts minimized as a quiet corner pill; opens on click or while simulating.
+ * Supports regular tab tips plus an interactive 4-step chart explainer on Recovery Frontier.
  */
-function OptiMascot({ activeTab, simLoading, onStartTour }) {
+function OptiMascot({
+  activeTab,
+  simLoading,
+  onStartTour,
+  frontierGuideStep = null,
+  setFrontierGuideStep,
+  frontierContext = null
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [expression, setExpression] = useState('normal');
   const [tipIndex, setTipIndex] = useState(0);
   const [isBouncing, setIsBouncing] = useState(false);
+
+  const isExplainingFrontier =
+    activeTab === 'rsrf' &&
+    frontierGuideStep !== null &&
+    frontierGuideStep >= 0 &&
+    frontierGuideStep < 4;
 
   useEffect(() => {
     if (simLoading) {
@@ -19,6 +32,15 @@ function OptiMascot({ activeTab, simLoading, onStartTour }) {
       return () => clearTimeout(timer);
     }
   }, [simLoading]);
+
+  useEffect(() => {
+    if (isExplainingFrontier) {
+      setIsBouncing(true);
+      setExpression('happy');
+      const timer = setTimeout(() => setIsBouncing(false), 400);
+      return () => clearTimeout(timer);
+    }
+  }, [isExplainingFrontier, frontierGuideStep]);
 
   const tabInsights = {
     dashboard: [
@@ -46,12 +68,72 @@ function OptiMascot({ activeTab, simLoading, onStartTour }) {
     ],
     rsrf: [
       "Each point on the curve represents a non-dominated Pareto trade-off between cost and fill rate.",
-      "Switch between Normal, Moderate (+3d), and Severe (+7d) delays to see recovery cost ΔC."
+      "Click Explain Chart above the graph for a 4-step walkthrough of what each dot means."
     ],
     reports: [
       "Review simulation summaries and export demand forecasts to CSV from the Forecast view."
     ]
   };
+
+  const getFrontierSteps = () => {
+    const ctx = frontierContext;
+    const scenario = ctx?.scenarioName || 'this delay scenario';
+    const minPct = ctx?.minServicePct ?? 95;
+    const basePct = ctx?.baselineFillPct ?? '--';
+    const restPct = ctx?.restoredFillPct ?? '--';
+    const recLabel = ctx?.recoveryLabel || 'the recommended split';
+    const deltaStr =
+      ctx?.deltaC !== null && ctx?.deltaC !== undefined
+        ? `+$${Number(ctx.deltaC).toLocaleString()}`
+        : '$0';
+
+    let step3Msg =
+      'Compare your honey baseline dot against the green recommended dot to see how shifting orders restores service.';
+    if (ctx) {
+      if (ctx.status === 'INFEASIBLE') {
+        step3Msg = `Under ${scenario}, your usual 90/10 split drops to ${basePct}%. Even 100% Express reaches ${restPct}%, below your ${minPct}% target.`;
+      } else if (ctx.status === 'RECOVERED') {
+        step3Msg = `Under ${scenario}, your usual split drops to ${basePct}%. Shifting to ${recLabel} restores ${restPct}% service for ${deltaStr} extra.`;
+      } else {
+        step3Msg = `Under ${scenario}, your usual 90/10 split already holds at ${basePct}%—no extra express shift is needed!`;
+      }
+    }
+
+    const step4Msg =
+      ctx && ctx.isFeasible === false
+        ? `No split reaches ${minPct}% under this delay. Pick the green dot for maximum protection, or raise your reorder point in Inventory.`
+        : `Anything inside the green Target Met zone meets your ${minPct}% goal. Pick the green dot for lowest cost, or a teal dot to its right for extra safety.`;
+
+    return [
+      {
+        dotColor: '#a9a295',
+        badge: 'Dominated',
+        title: 'Skip These Gray Dots',
+        text: 'Gray dots are less efficient splits—they cost more money or deliver lower service than dots on the curve, so you can ignore them.'
+      },
+      {
+        dotColor: '#4a7c8c',
+        badge: 'Frontier Curve',
+        title: 'The Smart Trade-off Line',
+        text: 'Every dot on this teal line is a best-value option. Moving right gives happier customers; moving down lowers your cost.'
+      },
+      {
+        dotColor: '#d99b26',
+        badge: 'Recovery Shift',
+        title: 'Your Recovery Move',
+        text: step3Msg
+      },
+      {
+        dotColor: '#4b7f52',
+        badge: 'What to Choose',
+        title: 'Picking the Right Split',
+        text: step4Msg
+      }
+    ];
+  };
+
+  const frontierSteps = getFrontierSteps();
+  const activeFrontierStep = isExplainingFrontier ? frontierSteps[frontierGuideStep] : null;
 
   const currentTips = tabInsights[activeTab] || tabInsights.dashboard;
   const activeMessage = currentTips[tipIndex % currentTips.length];
@@ -74,53 +156,139 @@ function OptiMascot({ activeTab, simLoading, onStartTour }) {
   };
 
   const toggleOpen = () => {
+    if (isExplainingFrontier && setFrontierGuideStep) {
+      setFrontierGuideStep(null);
+      setIsOpen(false);
+      return;
+    }
     if (!isOpen) {
       triggerHappyReaction();
     }
     setIsOpen(!isOpen);
   };
 
+  const bubbleVisible = isOpen || isExplainingFrontier;
+
   return (
-    <div className={`opti-assistant-container ${isOpen ? 'open' : 'minimized'}`}>
-      {isOpen && (
+    <div className={`opti-assistant-container ${bubbleVisible ? 'open' : 'minimized'}`}>
+      {bubbleVisible && (
         <div className="opti-speech-bubble" onClick={(e) => e.stopPropagation()}>
-          <div className="opti-bubble-header">
-            <div className="opti-header-title">
-              <strong>Parcel Guide</strong>
-              <span className="opti-role-badge">Tips</span>
-            </div>
-            <button
-              className="opti-close-btn"
-              onClick={() => setIsOpen(false)}
-              title="Minimize guide"
-            >
-              ×
-            </button>
-          </div>
+          {isExplainingFrontier && activeFrontierStep ? (
+            <>
+              <div className="opti-bubble-header">
+                <div className="opti-header-title">
+                  <span
+                    style={{
+                      width: '9px',
+                      height: '9px',
+                      borderRadius: '50%',
+                      backgroundColor: activeFrontierStep.dotColor,
+                      display: 'inline-block',
+                      flexShrink: 0
+                    }}
+                  />
+                  <strong>{activeFrontierStep.title}</strong>
+                  <span className="opti-role-badge">
+                    {frontierGuideStep + 1}/4
+                  </span>
+                </div>
+                <button
+                  className="opti-close-btn"
+                  onClick={() => {
+                    if (setFrontierGuideStep) setFrontierGuideStep(null);
+                    setIsOpen(false);
+                  }}
+                  title="Close chart explainer"
+                >
+                  ×
+                </button>
+              </div>
 
-          <div className="opti-bubble-body">
-            <p className="opti-message-text">{activeMessage}</p>
-          </div>
+              <div className="opti-bubble-body">
+                <p className="opti-message-text">{activeFrontierStep.text}</p>
+              </div>
 
-          <div className="opti-bubble-footer">
-            <button className="opti-action-btn" onClick={handleNextTip}>
-              Next Tip
-            </button>
-            {onStartTour && (
-              <button
-                className="opti-action-btn secondary"
-                onClick={() => {
-                  setIsOpen(false);
-                  onStartTour();
-                }}
-              >
-                Take Tour
-              </button>
-            )}
-            <button className="opti-action-btn secondary" onClick={() => setIsOpen(false)}>
-              Close
-            </button>
-          </div>
+              <div className="opti-bubble-footer" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ display: 'flex', gap: '6px' }}>
+                  {frontierGuideStep > 0 && (
+                    <button
+                      className="opti-action-btn secondary"
+                      onClick={() => setFrontierGuideStep(frontierGuideStep - 1)}
+                    >
+                      Back
+                    </button>
+                  )}
+                  <button
+                    className="opti-action-btn"
+                    onClick={() => {
+                      if (frontierGuideStep < 3) {
+                        setFrontierGuideStep(frontierGuideStep + 1);
+                      } else {
+                        setFrontierGuideStep(null);
+                        setIsOpen(false);
+                      }
+                    }}
+                  >
+                    {frontierGuideStep < 3 ? 'Next' : 'Got it!'}
+                  </button>
+                </div>
+                <span style={{ fontSize: '10px', color: '#8b9487', fontWeight: 700 }}>
+                  {activeFrontierStep.badge}
+                </span>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="opti-bubble-header">
+                <div className="opti-header-title">
+                  <strong>Parcel Guide</strong>
+                  <span className="opti-role-badge">Tips</span>
+                </div>
+                <button
+                  className="opti-close-btn"
+                  onClick={() => setIsOpen(false)}
+                  title="Minimize guide"
+                >
+                  ×
+                </button>
+              </div>
+
+              <div className="opti-bubble-body">
+                <p className="opti-message-text">{activeMessage}</p>
+              </div>
+
+              <div className="opti-bubble-footer" style={{ flexWrap: 'wrap' }}>
+                {activeTab === 'rsrf' && setFrontierGuideStep && frontierContext && (
+                  <button
+                    className="opti-action-btn"
+                    onClick={() => setFrontierGuideStep(0)}
+                  >
+                    Explain Chart
+                  </button>
+                )}
+                <button
+                  className={activeTab === 'rsrf' && frontierContext ? 'opti-action-btn secondary' : 'opti-action-btn'}
+                  onClick={handleNextTip}
+                >
+                  Next Tip
+                </button>
+                {onStartTour && (
+                  <button
+                    className="opti-action-btn secondary"
+                    onClick={() => {
+                      setIsOpen(false);
+                      onStartTour();
+                    }}
+                  >
+                    Take Tour
+                  </button>
+                )}
+                <button className="opti-action-btn secondary" onClick={() => setIsOpen(false)}>
+                  Close
+                </button>
+              </div>
+            </>
+          )}
 
           <div className="opti-speech-arrow"></div>
         </div>
@@ -130,20 +298,15 @@ function OptiMascot({ activeTab, simLoading, onStartTour }) {
       <div
         className={`opti-character-wrapper ${isBouncing ? 'bounce' : ''}`}
         onClick={toggleOpen}
-        title={isOpen ? 'Minimize guide' : 'Open quick guide'}
+        title={bubbleVisible ? 'Minimize guide' : 'Open quick guide'}
       >
         <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
-          {/* Little sprout leaf */}
           <path d="M18 9C18 5.5 14 3.5 11.5 4.5C11.5 7 14 9 18 9Z" fill="#7FB086" stroke="#4B7F52" strokeWidth="1.5" strokeLinejoin="round" />
           <path d="M18 9C18 5.5 22 3.5 24.5 4.5C24.5 7 22 9 18 9Z" fill="#A9D5AF" stroke="#4B7F52" strokeWidth="1.5" strokeLinejoin="round" />
-          {/* Rounded cream parcel body */}
           <rect x="6" y="10" width="24" height="20" rx="6.5" fill="#F6E2B3" stroke="#4B7F52" strokeWidth="1.8" />
-          {/* Tape accent */}
           <path d="M15 10V15H21V10" fill="#FFFDF8" stroke="#4B7F52" strokeWidth="1.4" strokeLinejoin="round" />
-          {/* Cheeks */}
           <circle cx="11.5" cy="22" r="1.6" fill="#F0A699" />
           <circle cx="24.5" cy="22" r="1.6" fill="#F0A699" />
-          {/* Eyes & Expression */}
           {expression === 'happy' ? (
             <>
               <path d="M12 19.5C12.7 18.2 14.3 18.2 15 19.5" stroke="#2D352C" strokeWidth="1.7" strokeLinecap="round" />
@@ -162,7 +325,9 @@ function OptiMascot({ activeTab, simLoading, onStartTour }) {
           )}
           <path d="M15.8 23.2C16.8 24.5 19.2 24.5 20.2 23.2" stroke="#2D352C" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
-        <span className="opti-pill-label">{simLoading ? 'Simulating...' : 'Quick Guide'}</span>
+        <span className="opti-pill-label">
+          {simLoading ? 'Simulating...' : isExplainingFrontier ? `Chart Step ${frontierGuideStep + 1}/4` : 'Quick Guide'}
+        </span>
       </div>
     </div>
   );

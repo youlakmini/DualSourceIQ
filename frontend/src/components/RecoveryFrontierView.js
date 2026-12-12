@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { RefreshIcon, CheckCircleIcon, AlertTriangleIcon, LeafIcon, ShieldCheckIcon } from './Icons';
+import { RefreshIcon, CheckCircleIcon, AlertTriangleIcon, LeafIcon, ShieldCheckIcon, HelpCircleIcon } from './Icons';
 
-function RecoveryFrontierView({ inventory, onNotify }) {
+function RecoveryFrontierView({ inventory, onNotify, guideStep = null, setGuideStep, onContextChange }) {
   const [selectedSku, setSelectedSku] = useState('');
   const [minServiceLevel, setMinServiceLevel] = useState(0.95);
   const [activeSeverity, setActiveSeverity] = useState('severe'); // 'normal' | 'moderate' | 'severe'
@@ -113,6 +113,27 @@ function RecoveryFrontierView({ inventory, onNotify }) {
   }, [currentScenario]);
 
   const recoverySummary = currentScenario ? currentScenario.recovery_summary : null;
+
+  // Keep Opti's 4-step chart explainer synced with the currently viewed scenario
+  useEffect(() => {
+    if (!onContextChange) return;
+    if (!currentScenario || !recoverySummary) {
+      onContextChange(null);
+      return;
+    }
+    onContextChange({
+      scenarioName: currentScenario.metadata?.name || activeSeverity,
+      baselineFillPct: recoverySummary.baseline_fill_rate_pct,
+      restoredFillPct: recoverySummary.restored_fill_rate_pct,
+      baselineLabel: recoverySummary.baseline?.label || '90% Regular / 10% Emergency',
+      recoveryLabel: recoverySummary.recovery_plan?.label || '',
+      deltaC: recoverySummary.recovery_cost_premium,
+      penaltyAvoided: recoverySummary.penalty_avoided,
+      isFeasible: recoverySummary.is_feasible,
+      status: recoverySummary.status,
+      minServicePct: Math.round(minServiceLevel * 100)
+    });
+  }, [currentScenario, recoverySummary, activeSeverity, minServiceLevel, onContextChange]);
 
   // Chart Dimensions & Scaling
   const chartWidth = 560;
@@ -288,23 +309,35 @@ function RecoveryFrontierView({ inventory, onNotify }) {
                 Fastest, least-cost supplier shift to prevent empty shelves under <strong>{currentScenario?.metadata?.name || 'supply delays'}</strong>.
               </p>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '11px', color: '#687366', flexWrap: 'wrap' }}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }} title="Other efficient cost vs fill rate trade-offs along the boundary">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '11px', color: '#687366', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+              <span style={{ display: 'flex', alignItems: 'center', gap: '4px', opacity: guideStep !== null && guideStep !== 1 ? 0.45 : 1 }} title="Other efficient cost vs fill rate trade-offs along the boundary">
                 <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: '#4a7c8c', display: 'inline-block' }}></span>
                 Frontier Curve
               </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }} title="Your pre-disruption 90/10 operational split">
+              <span style={{ display: 'flex', alignItems: 'center', gap: '4px', opacity: guideStep !== null && guideStep !== 2 ? 0.45 : 1 }} title="Your pre-disruption 90/10 operational split">
                 <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: '#d99b26', display: 'inline-block' }}></span>
                 Baseline
               </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }} title="The single best split meeting your minimum service target at lowest cost">
+              <span style={{ display: 'flex', alignItems: 'center', gap: '4px', opacity: guideStep !== null && guideStep !== 2 && guideStep !== 3 ? 0.45 : 1 }} title="The single best split meeting your minimum service target at lowest cost">
                 <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#4b7f52', display: 'inline-block' }}></span>
                 Recommended
               </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }} title="Discarded candidate allocations with higher cost or lower service">
+              <span style={{ display: 'flex', alignItems: 'center', gap: '4px', opacity: guideStep !== null && guideStep !== 0 ? 0.45 : 1 }} title="Discarded candidate allocations with higher cost or lower service">
                 <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#a9a295', display: 'inline-block', opacity: 0.7 }}></span>
                 Dominated
               </span>
+              {setGuideStep && (
+                <button
+                  type="button"
+                  className={`explain-chart-btn ${guideStep !== null ? 'active' : ''}`}
+                  disabled={loading || !frontierData}
+                  onClick={() => setGuideStep(guideStep === null ? 0 : null)}
+                  title="Ask Quick Guide to walk through this chart in 4 simple steps"
+                >
+                  <HelpCircleIcon size={12} />
+                  <span>{guideStep !== null ? 'Explaining...' : 'Explain Chart'}</span>
+                </button>
+              )}
             </div>
           </div>
 
@@ -323,6 +356,37 @@ function RecoveryFrontierView({ inventory, onNotify }) {
               </div>
             ) : (
               <svg viewBox={`0 0 ${chartWidth} ${chartHeight}`} style={{ width: '100%', height: '100%', overflow: 'visible' }}>
+                <defs>
+                  <marker id="recoveryArrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+                    <path d="M 0 0 L 7 3.5 L 0 7 z" fill="#4b7f52" />
+                  </marker>
+                </defs>
+
+                {/* Soft Target-Met Safe Zone Shading */}
+                <rect
+                  x={getX(minServiceLevel)}
+                  y={padding.top}
+                  width={Math.max(0, (chartWidth - padding.right) - getX(minServiceLevel))}
+                  height={graphHeight}
+                  fill="#e8f1e6"
+                  opacity={guideStep === 3 ? 0.65 : 0.25}
+                  rx="4"
+                  style={{ transition: 'opacity 0.25s ease' }}
+                />
+                {getX(minServiceLevel) < chartWidth - padding.right - 34 && (
+                  <text
+                    x={((getX(minServiceLevel) + (chartWidth - padding.right)) / 2)}
+                    y={padding.top + 12}
+                    fill="#275d39"
+                    fontSize="8.5"
+                    fontWeight="700"
+                    textAnchor="middle"
+                    opacity={guideStep === 3 ? 1 : 0.65}
+                  >
+                    Target Met
+                  </text>
+                )}
+
                 {/* Grid Lines */}
                 {[0.6, 0.7, 0.8, 0.9, 1.0].map((fr, idx) => (
                   <g key={`x-grid-${idx}`}>
@@ -378,7 +442,7 @@ function RecoveryFrontierView({ inventory, onNotify }) {
                   x2={getX(minServiceLevel)}
                   y2={chartHeight - padding.bottom}
                   stroke="#d96b59"
-                  strokeWidth="1.5"
+                  strokeWidth={guideStep === 3 ? '2' : '1.5'}
                   strokeDasharray="4 4"
                 />
                 <text
@@ -398,55 +462,113 @@ function RecoveryFrontierView({ inventory, onNotify }) {
                     d={paretoPathStr}
                     fill="none"
                     stroke="#4a7c8c"
-                    strokeWidth="2.5"
+                    strokeWidth={guideStep === 1 ? '3.5' : '2.5'}
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    opacity="0.9"
+                    opacity={guideStep === null || guideStep === 1 ? 0.9 : 0.22}
+                    style={{ transition: 'all 0.2s ease' }}
                   />
                 )}
 
-                {/* Render Candidate Points (Sub-Optimal Splits, dim background) */}
-                {allPoints.filter(p => !p.is_pareto).map((p, idx) => (
-                  <circle
-                    key={`dom-${idx}`}
-                    cx={getX(p.expected_fill_rate)}
-                    cy={getY(p.expected_cost)}
-                    r="3.5"
-                    fill="#a9a295"
-                    opacity="0.3"
-                    style={{ cursor: 'pointer', transition: 'all 0.15s' }}
-                    onMouseEnter={() => setHoveredPoint(p)}
-                    onMouseLeave={() => setHoveredPoint(null)}
-                  />
-                ))}
+                {/* Render Candidate Points (Sub-Optimal / Dominated Splits) */}
+                {allPoints.filter(p => !p.is_pareto).map((p, idx) => {
+                  const isBaseline = recoverySummary?.baseline?.emergency_ratio === p.emergency_ratio;
+                  const isStep0 = guideStep === 0;
+                  const dotOpacity =
+                    guideStep === null ? 0.35 :
+                    isStep0 ? 0.92 :
+                    guideStep === 2 && isBaseline ? 1 :
+                    0.12;
+
+                  return (
+                    <g key={`dom-${idx}`}>
+                      {isStep0 && (
+                        <circle
+                          cx={getX(p.expected_fill_rate)}
+                          cy={getY(p.expected_cost)}
+                          r="8.5"
+                          fill="none"
+                          stroke="#8b9487"
+                          strokeWidth="1.2"
+                          className="rsrf-pulse-ring"
+                        />
+                      )}
+                      <circle
+                        cx={getX(p.expected_fill_rate)}
+                        cy={getY(p.expected_cost)}
+                        r={isBaseline ? '6.5' : isStep0 ? '5.2' : '3.5'}
+                        fill={isBaseline ? '#d99b26' : '#a9a295'}
+                        stroke={isStep0 || isBaseline ? '#ffffff' : 'none'}
+                        strokeWidth={isStep0 || isBaseline ? '1.3' : '0'}
+                        opacity={dotOpacity}
+                        style={{ cursor: 'pointer', transition: 'all 0.2s ease' }}
+                        onMouseEnter={() => setHoveredPoint(p)}
+                        onMouseLeave={() => setHoveredPoint(null)}
+                      />
+                    </g>
+                  );
+                })}
+
+                {/* Curved Recovery Shift Arrow (Baseline -> Recommended) */}
+                {guideStep === 2 && recoverySummary?.baseline && recoverySummary?.recovery_plan &&
+                  recoverySummary.baseline.emergency_ratio !== recoverySummary.recovery_plan.emergency_ratio && (() => {
+                    const bx = getX(recoverySummary.baseline.expected_fill_rate);
+                    const by = getY(recoverySummary.baseline.expected_cost);
+                    const rx = getX(recoverySummary.recovery_plan.expected_fill_rate);
+                    const ry = getY(recoverySummary.recovery_plan.expected_cost);
+                    const cx = (bx + rx) / 2;
+                    const cy = Math.min(by, ry) - 24;
+                    return (
+                      <path
+                        d={`M ${bx} ${by} Q ${cx} ${cy} ${rx} ${ry}`}
+                        fill="none"
+                        stroke="#4b7f52"
+                        strokeWidth="2"
+                        strokeDasharray="4 3"
+                        markerEnd="url(#recoveryArrow)"
+                      />
+                    );
+                  })()}
 
                 {/* Render Optimal Frontier Points */}
                 {paretoPoints.map((p, idx) => {
                   const isRecovery = recoverySummary?.recovery_plan?.emergency_ratio === p.emergency_ratio;
                   const isBaseline = recoverySummary?.baseline?.emergency_ratio === p.emergency_ratio;
+                  const meetsTarget = p.expected_fill_rate >= minServiceLevel - 1e-4;
+
+                  let dotOpacity = 1;
+                  if (guideStep === 0) dotOpacity = 0.2;
+                  else if (guideStep === 2 && !isRecovery && !isBaseline) dotOpacity = 0.2;
+                  else if (guideStep === 3 && !meetsTarget && !isRecovery) dotOpacity = 0.22;
+
+                  const shouldPulse =
+                    (guideStep === 1 && !isRecovery && !isBaseline) ||
+                    (guideStep === 2 && (isRecovery || isBaseline)) ||
+                    (guideStep === 3 && isRecovery);
 
                   return (
-                    <g key={`pareto-${idx}`}>
+                    <g key={`pareto-${idx}`} opacity={dotOpacity} style={{ transition: 'opacity 0.2s ease' }}>
                       <circle
                         cx={getX(p.expected_fill_rate)}
                         cy={getY(p.expected_cost)}
-                        r={isRecovery ? "7.5" : isBaseline ? "6.5" : "5"}
-                        fill={isRecovery ? "#4b7f52" : isBaseline ? "#d99b26" : "#4a7c8c"}
+                        r={isRecovery ? '7.5' : isBaseline ? '6.5' : guideStep === 1 ? '6.2' : '5'}
+                        fill={isRecovery ? '#4b7f52' : isBaseline ? '#d99b26' : '#4a7c8c'}
                         stroke="#ffffff"
                         strokeWidth="1.5"
-                        style={{ cursor: 'pointer', transition: 'all 0.15s' }}
+                        style={{ cursor: 'pointer', transition: 'all 0.2s ease' }}
                         onMouseEnter={() => setHoveredPoint(p)}
                         onMouseLeave={() => setHoveredPoint(null)}
                       />
-                      {isRecovery && (
+                      {(isRecovery || shouldPulse) && (
                         <circle
                           cx={getX(p.expected_fill_rate)}
                           cy={getY(p.expected_cost)}
-                          r="11"
+                          r={isRecovery ? '11.5' : '9.5'}
                           fill="none"
-                          stroke="#4b7f52"
+                          stroke={isBaseline ? '#d99b26' : isRecovery ? '#4b7f52' : '#4a7c8c'}
                           strokeWidth="1.5"
                           strokeDasharray="2 2"
+                          className={shouldPulse ? 'rsrf-pulse-ring' : undefined}
                         />
                       )}
                     </g>

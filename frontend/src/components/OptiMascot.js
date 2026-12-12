@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
  * Opti — Cozy Matcha Parcel Buddy (collapsible, flat-pastel SVG helper)
  * Starts minimized as a quiet corner pill; opens on click or while simulating.
  */
-function OptiMascot({ activeTab, simLoading }) {
+function OptiMascot({ activeTab, simLoading, onStartTour }) {
   const [isOpen, setIsOpen] = useState(false);
   const [expression, setExpression] = useState('normal');
   const [tipIndex, setTipIndex] = useState(0);
@@ -106,6 +106,17 @@ function OptiMascot({ activeTab, simLoading }) {
             <button className="opti-action-btn" onClick={handleNextTip}>
               Next Tip
             </button>
+            {onStartTour && (
+              <button
+                className="opti-action-btn secondary"
+                onClick={() => {
+                  setIsOpen(false);
+                  onStartTour();
+                }}
+              >
+                Take Tour
+              </button>
+            )}
             <button className="opti-action-btn secondary" onClick={() => setIsOpen(false)}>
               Close
             </button>

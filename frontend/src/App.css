@@ -1085,3 +1085,221 @@ body {
     transform: scale(1) translateY(0);
   }
 }
+
+/* ==========================================================================
+   Simple Tour Pointer (Warm Matcha & Cream)
+   ========================================================================== */
+
+.tour-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background-color: var(--cream-subtle);
+  border: 1.5px solid var(--card-border);
+  border-bottom: 2.5px solid #d5cbb9;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tour-trigger-btn:hover {
+  background-color: var(--matcha-tint);
+  border-color: var(--matcha-border);
+  color: var(--matcha-primary);
+}
+
+.tour-trigger-btn:active {
+  transform: translateY(1px);
+  border-bottom-width: 1.5px;
+}
+
+.tour-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: auto;
+}
+
+.tour-backdrop {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+}
+
+.tour-spotlight {
+  position: fixed;
+  border-radius: 12px;
+  border: 2.5px solid var(--matcha-primary);
+  box-shadow: 0 0 0 9999px rgba(45, 53, 44, 0.36);
+  pointer-events: none;
+  transition: all 0.22s ease;
+  z-index: 2001;
+}
+
+.tour-card {
+  position: fixed;
+  background: var(--cream-bar);
+  border: 1.5px solid var(--matcha-border);
+  border-radius: 16px;
+  padding: 13px 15px;
+  box-shadow: 0 14px 30px -6px rgba(45, 53, 44, 0.24);
+  z-index: 2002;
+  transition: top 0.22s ease, left 0.22s ease;
+  animation: optiPopIn 0.2s ease-out;
+}
+
+.tour-arrow {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--cream-bar);
+  transform: rotate(45deg);
+}
+
+.tour-arrow-left {
+  left: -7px;
+  border-left: 1.5px solid var(--matcha-border);
+  border-bottom: 1.5px solid var(--matcha-border);
+}
+
+.tour-arrow-top {
+  top: -7px;
+  border-left: 1.5px solid var(--matcha-border);
+  border-top: 1.5px solid var(--matcha-border);
+}
+
+.tour-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.tour-step-pill {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--matcha-primary);
+  background: var(--matcha-tint);
+  border: 1px solid var(--matcha-border);
+  padding: 1.5px 8px;
+  border-radius: 999px;
+}
+
+.tour-close-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 1px 5px;
+  border-radius: 6px;
+}
+
+.tour-close-btn:hover {
+  background: var(--cream-subtle);
+  color: var(--text-primary);
+}
+
+.tour-card-title {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 4px 0;
+}
+
+.tour-card-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0 0 12px 0;
+}
+
+.tour-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.tour-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tour-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d5cbb9;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tour-dot.active {
+  width: 14px;
+  border-radius: 999px;
+  background: var(--matcha-primary);
+}
+
+.tour-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tour-btn-primary {
+  background: var(--matcha-primary);
+  color: #ffffff;
+  border: 1px solid var(--matcha-lip);
+  border-bottom: 2.5px solid var(--matcha-lip);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tour-btn-primary:hover {
+  background: var(--matcha-primary-hover);
+}
+
+.tour-btn-secondary {
+  background: var(--cream-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--input-border);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tour-btn-secondary:hover {
+  background: var(--matcha-tint);
+}
+
+.tour-btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  padding: 5px 8px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tour-btn-ghost:hover {
+  color: var(--text-primary);
+}

@@ -10,6 +10,7 @@ import ForecastView from './components/ForecastView';
 import ReportsView from './components/ReportsView';
 import RecoveryFrontierView from './components/RecoveryFrontierView';
 import OptiMascot from './components/OptiMascot';
+import TourPointer from './components/TourPointer';
 import { RefreshIcon } from './components/Icons';
 
 function App() {
@@ -73,6 +74,24 @@ function App() {
   // Notification Bell Center State
   const [eventNotifications, setEventNotifications] = useState([]);
   const [readAlertIds, setReadAlertIds] = useState([]);
+
+  // Guided Tour State (auto-shows once on first visit)
+  const [showTour, setShowTour] = useState(() => {
+    try {
+      return !localStorage.getItem('dualsourceiq_tour_seen');
+    } catch {
+      return false;
+    }
+  });
+
+  const handleCloseTour = useCallback(() => {
+    setShowTour(false);
+    try {
+      localStorage.setItem('dualsourceiq_tour_seen', 'true');
+    } catch {
+      // ignore storage restrictions
+    }
+  }, []);
 
   const pushNotification = useCallback(({
     severity = 'info',
@@ -500,6 +519,7 @@ function App() {
         onNotificationClick={handleNotificationClick}
         onMarkAllRead={handleMarkAllRead}
         onClearUpdates={handleClearUpdates}
+        onStartTour={() => setShowTour(true)}
       />
 
       {/* Main App Body */}
@@ -602,7 +622,18 @@ function App() {
       </div>
 
       {/* Opti the Warehouse Bot - Interactive Mascot & Supply Assistant */}
-      <OptiMascot activeTab={activeTab} simLoading={simLoading || whatIfLoading} />
+      <OptiMascot
+        activeTab={activeTab}
+        simLoading={simLoading || whatIfLoading}
+        onStartTour={() => setShowTour(true)}
+      />
+
+      {/* Simple Guided Tour Pointer */}
+      <TourPointer
+        isOpen={showTour}
+        onClose={handleCloseTour}
+        setActiveTab={setActiveTab}
+      />
     </div>
   );
 }

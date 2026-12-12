@@ -5,14 +5,16 @@ import {
   BellIcon,
   AlertTriangleIcon,
   CheckCircleIcon,
-  BoxIcon
+  BoxIcon,
+  HelpCircleIcon
 } from './Icons';
 
 function Navbar({
   notifications = [],
   onNotificationClick,
   onMarkAllRead,
-  onClearUpdates
+  onClearUpdates,
+  onStartTour
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [filter, setFilter] = useState('all'); // 'all' | 'alerts' | 'updates'
@@ -74,10 +76,24 @@ function Navbar({
           Monte Carlo &amp; RSRF
         </span>
 
+        {/* Take Tour Button */}
+        {onStartTour && (
+          <button
+            type="button"
+            className="tour-trigger-btn"
+            onClick={onStartTour}
+            title="Start a quick guided tour"
+          >
+            <HelpCircleIcon size={13} />
+            <span>Take Tour</span>
+          </button>
+        )}
+
         {/* Notification Bell Center */}
         <div className="notification-wrapper" ref={wrapperRef}>
           <button
             type="button"
+            data-tour="notif-bell"
             className={`notification-btn ${isOpen ? 'open' : ''}`}
             onClick={() => setIsOpen((prev) => !prev)}
             title={unreadCount > 0 ? `${unreadCount} unread notifications` : 'Notifications'}

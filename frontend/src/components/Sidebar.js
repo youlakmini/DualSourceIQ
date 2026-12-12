@@ -27,6 +27,7 @@ function Sidebar({ activeTab, setActiveTab }) {
         {navItems.map((item) => (
           <button
             key={item.id}
+            data-tour={`nav-${item.id}`}
             className={`sidebar-nav-item ${activeTab === item.id ? 'active' : ''}`}
             onClick={() => setActiveTab(item.id)}
           >

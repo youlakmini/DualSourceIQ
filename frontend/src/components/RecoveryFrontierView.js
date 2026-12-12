@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { RefreshIcon, CheckCircleIcon, AlertTriangleIcon, LeafIcon, ShieldCheckIcon } from './Icons';
 
 function RecoveryFrontierView({ inventory }) {
   const [selectedSku, setSelectedSku] = useState('');
@@ -156,23 +157,27 @@ function RecoveryFrontierView({ inventory }) {
             </div>
 
             {/* Delay Severity Selector */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', background: '#f1f5f9', padding: '3px', borderRadius: '6px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', background: '#f4efe4', padding: '3px', borderRadius: '999px', border: '1px solid #e7dfd1' }}>
               <button
                 type="button"
                 onClick={() => setActiveSeverity('normal')}
                 style={{
                   border: 'none',
                   padding: '4px 10px',
-                  borderRadius: '4px',
+                  borderRadius: '999px',
                   fontSize: '11.5px',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   cursor: 'pointer',
-                  background: activeSeverity === 'normal' ? '#10b981' : 'transparent',
-                  color: activeSeverity === 'normal' ? '#ffffff' : '#475569',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  background: activeSeverity === 'normal' ? '#4b7f52' : 'transparent',
+                  color: activeSeverity === 'normal' ? '#ffffff' : '#586357',
                   transition: 'all 0.15s'
                 }}
               >
-                🟢 Normal (+0d)
+                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: activeSeverity === 'normal' ? '#ffffff' : '#4b7f52' }}></span>
+                Normal (+0d)
               </button>
               <button
                 type="button"
@@ -180,16 +185,20 @@ function RecoveryFrontierView({ inventory }) {
                 style={{
                   border: 'none',
                   padding: '4px 10px',
-                  borderRadius: '4px',
+                  borderRadius: '999px',
                   fontSize: '11.5px',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   cursor: 'pointer',
-                  background: activeSeverity === 'moderate' ? '#f59e0b' : 'transparent',
-                  color: activeSeverity === 'moderate' ? '#ffffff' : '#475569',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  background: activeSeverity === 'moderate' ? '#d99b26' : 'transparent',
+                  color: activeSeverity === 'moderate' ? '#ffffff' : '#586357',
                   transition: 'all 0.15s'
                 }}
               >
-                🟡 Moderate (+3d)
+                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: activeSeverity === 'moderate' ? '#ffffff' : '#d99b26' }}></span>
+                Moderate (+3d)
               </button>
               <button
                 type="button"
@@ -197,16 +206,20 @@ function RecoveryFrontierView({ inventory }) {
                 style={{
                   border: 'none',
                   padding: '4px 10px',
-                  borderRadius: '4px',
+                  borderRadius: '999px',
                   fontSize: '11.5px',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   cursor: 'pointer',
-                  background: activeSeverity === 'severe' ? '#ef4444' : 'transparent',
-                  color: activeSeverity === 'severe' ? '#ffffff' : '#475569',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  background: activeSeverity === 'severe' ? '#d96b59' : 'transparent',
+                  color: activeSeverity === 'severe' ? '#ffffff' : '#586357',
                   transition: 'all 0.15s'
                 }}
               >
-                🔴 Severe (+7d)
+                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: activeSeverity === 'severe' ? '#ffffff' : '#d96b59' }}></span>
+                Severe (+7d)
               </button>
             </div>
           </div>
@@ -217,15 +230,11 @@ function RecoveryFrontierView({ inventory }) {
             disabled={loading}
             style={{
               padding: '5px 14px',
-              fontSize: '12px',
-              fontWeight: 600,
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)'
+              fontSize: '12px'
             }}
           >
-            <span>{loading ? 'Evaluating Scenarios...' : '⚡ Recompute Strategy'}</span>
+            <RefreshIcon />
+            <span>{loading ? 'Evaluating Scenarios...' : 'Recompute Strategy'}</span>
           </button>
         </div>
       </div>
@@ -243,22 +252,22 @@ function RecoveryFrontierView({ inventory }) {
                 Fastest, least-cost supplier shift to prevent empty shelves under <strong>{currentScenario?.metadata?.name || 'supply delays'}</strong>.
               </p>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '11px', color: '#64748b', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '11px', color: '#687366', flexWrap: 'wrap' }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }} title="Other efficient cost vs fill rate trade-offs along the boundary">
-                <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: '#2563eb', display: 'inline-block' }}></span>
-                Curve Options (Blue)
+                <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: '#4a7c8c', display: 'inline-block' }}></span>
+                Frontier Curve
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }} title="Your pre-disruption 90/10 operational split">
-                <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: '#f59e0b', display: 'inline-block' }}></span>
-                Baseline (Amber)
+                <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: '#d99b26', display: 'inline-block' }}></span>
+                Baseline
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }} title="The single best split meeting your minimum service target at lowest cost">
-                <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#10b981', display: 'inline-block' }}></span>
-                Recommended (Green)
+                <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#4b7f52', display: 'inline-block' }}></span>
+                Recommended
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }} title="Discarded candidate allocations with higher cost or lower service">
-                <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#94a3b8', display: 'inline-block', opacity: 0.7 }}></span>
-                Sub-Optimal Candidates
+                <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#a9a295', display: 'inline-block', opacity: 0.7 }}></span>
+                Dominated
               </span>
             </div>
           </div>
@@ -266,12 +275,14 @@ function RecoveryFrontierView({ inventory }) {
           {/* SVG Chart */}
           <div style={{ flex: 1, position: 'relative', minHeight: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             {loading ? (
-              <div style={{ textAlign: 'center', color: '#64748b' }}>
-                <div style={{ fontSize: '24px', marginBottom: '6px' }}>⚡</div>
-                <strong>Evaluating candidate allocations across delay scenarios...</strong>
+              <div style={{ textAlign: 'center', color: '#687366' }}>
+                <div style={{ width: '42px', height: '42px', borderRadius: '14px', background: '#e8f1e6', color: '#4b7f52', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: '8px' }}>
+                  <ShieldCheckIcon />
+                </div>
+                <div><strong>Evaluating candidate allocations across delay scenarios...</strong></div>
               </div>
             ) : error ? (
-              <div style={{ color: '#ef4444', textAlign: 'center', padding: '20px' }}>
+              <div style={{ color: '#963b2e', textAlign: 'center', padding: '20px' }}>
                 <strong>Error:</strong> {error}
               </div>
             ) : (
@@ -284,13 +295,13 @@ function RecoveryFrontierView({ inventory }) {
                       y1={padding.top}
                       x2={getX(fr)}
                       y2={chartHeight - padding.bottom}
-                      stroke="#f1f5f9"
+                      stroke="#ebe4d6"
                       strokeWidth="1"
                     />
                     <text
                       x={getX(fr)}
                       y={chartHeight - padding.bottom + 15}
-                      fill="#64748b"
+                      fill="#687366"
                       fontSize="9.5"
                       textAnchor="middle"
                     >
@@ -308,13 +319,13 @@ function RecoveryFrontierView({ inventory }) {
                         y1={getY(costVal)}
                         x2={chartWidth - padding.right}
                         y2={getY(costVal)}
-                        stroke="#f1f5f9"
+                        stroke="#ebe4d6"
                         strokeWidth="1"
                       />
                       <text
                         x={padding.left - 8}
                         y={getY(costVal) + 3}
-                        fill="#64748b"
+                        fill="#687366"
                         fontSize="9.5"
                         textAnchor="end"
                       >
@@ -330,14 +341,14 @@ function RecoveryFrontierView({ inventory }) {
                   y1={padding.top}
                   x2={getX(minServiceLevel)}
                   y2={chartHeight - padding.bottom}
-                  stroke="#ef4444"
+                  stroke="#d96b59"
                   strokeWidth="1.5"
                   strokeDasharray="4 4"
                 />
                 <text
                   x={getX(minServiceLevel) - 4}
                   y={padding.top + 10}
-                  fill="#ef4444"
+                  fill="#b44c3d"
                   fontSize="9.5"
                   fontWeight="bold"
                   textAnchor="end"
@@ -350,11 +361,11 @@ function RecoveryFrontierView({ inventory }) {
                   <path
                     d={paretoPathStr}
                     fill="none"
-                    stroke="#2563eb"
+                    stroke="#4a7c8c"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    opacity="0.85"
+                    opacity="0.9"
                   />
                 )}
 
@@ -365,8 +376,8 @@ function RecoveryFrontierView({ inventory }) {
                     cx={getX(p.expected_fill_rate)}
                     cy={getY(p.expected_cost)}
                     r="3.5"
-                    fill="#94a3b8"
-                    opacity="0.22"
+                    fill="#a9a295"
+                    opacity="0.3"
                     style={{ cursor: 'pointer', transition: 'all 0.15s' }}
                     onMouseEnter={() => setHoveredPoint(p)}
                     onMouseLeave={() => setHoveredPoint(null)}
@@ -384,7 +395,7 @@ function RecoveryFrontierView({ inventory }) {
                         cx={getX(p.expected_fill_rate)}
                         cy={getY(p.expected_cost)}
                         r={isRecovery ? "7.5" : isBaseline ? "6.5" : "5"}
-                        fill={isRecovery ? "#10b981" : isBaseline ? "#f59e0b" : "#2563eb"}
+                        fill={isRecovery ? "#4b7f52" : isBaseline ? "#d99b26" : "#4a7c8c"}
                         stroke="#ffffff"
                         strokeWidth="1.5"
                         style={{ cursor: 'pointer', transition: 'all 0.15s' }}
@@ -397,7 +408,7 @@ function RecoveryFrontierView({ inventory }) {
                           cy={getY(p.expected_cost)}
                           r="11"
                           fill="none"
-                          stroke="#10b981"
+                          stroke="#4b7f52"
                           strokeWidth="1.5"
                           strokeDasharray="2 2"
                         />
@@ -410,7 +421,7 @@ function RecoveryFrontierView({ inventory }) {
                 <text
                   x={padding.left + graphWidth / 2}
                   y={chartHeight - 8}
-                  fill="#475569"
+                  fill="#586357"
                   fontSize="11"
                   fontWeight="600"
                   textAnchor="middle"
@@ -421,7 +432,7 @@ function RecoveryFrontierView({ inventory }) {
                   transform={`rotate(-90)`}
                   x={-(padding.top + graphHeight / 2)}
                   y={16}
-                  fill="#475569"
+                  fill="#586357"
                   fontSize="11"
                   fontWeight="600"
                   textAnchor="middle"
@@ -431,26 +442,26 @@ function RecoveryFrontierView({ inventory }) {
               </svg>
             )}
 
-            {/* Hover Tooltip with Clear Distinction of Roles */}
+            {/* Hover Tooltip */}
             {hoveredPoint && (() => {
               const isRecovery = recoverySummary?.recovery_plan?.emergency_ratio === hoveredPoint.emergency_ratio;
               const isBaseline = recoverySummary?.baseline?.emergency_ratio === hoveredPoint.emergency_ratio;
 
               let roleTitle = 'Sub-Optimal Candidate';
-              let roleColor = '#94a3b8';
+              let roleColor = '#c5cbbd';
               let roleExplanation = 'Inefficient split: delivers lower service for higher cost.';
 
               if (isRecovery) {
-                roleTitle = '🎯 Recommended Action (Best Target Match)';
-                roleColor = '#4ade80';
+                roleTitle = 'Recommended Action (Best Target Match)';
+                roleColor = '#a9d5af';
                 roleExplanation = `Selected plan: satisfies ≥${Math.round(minServiceLevel * 100)}% service target at the lowest expediting spend.`;
               } else if (isBaseline) {
-                roleTitle = '📦 Current Baseline (Pre-Disruption)';
-                roleColor = '#fbbf24';
+                roleTitle = 'Current Baseline (Pre-Disruption)';
+                roleColor = '#f6d88c';
                 roleExplanation = 'Your pre-disruption 90/10 operational split before volume shifting.';
               } else if (hoveredPoint.is_pareto) {
-                roleTitle = '📈 Alternative Curve Option';
-                roleColor = '#38bdf8';
+                roleTitle = 'Alternative Frontier Option';
+                roleColor = '#9ccad6';
                 roleExplanation = hoveredPoint.expected_fill_rate < minServiceLevel
                   ? `Efficient, but falls short of your ${Math.round(minServiceLevel * 100)}% service target.`
                   : 'Efficient, but incurs higher expediting costs than necessary.';
@@ -461,24 +472,24 @@ function RecoveryFrontierView({ inventory }) {
                   position: 'absolute',
                   top: '10px',
                   right: '10px',
-                  background: 'rgba(15, 23, 42, 0.96)',
-                  color: 'white',
+                  background: 'rgba(45, 53, 44, 0.96)',
+                  color: '#faf7f0',
                   padding: '9px 12px',
-                  borderRadius: '6px',
+                  borderRadius: '10px',
                   fontSize: '11px',
-                  boxShadow: '0 4px 14px rgba(0,0,0,0.25)',
+                  boxShadow: '0 4px 14px rgba(45, 53, 44, 0.25)',
                   pointerEvents: 'none',
                   zIndex: 10,
                   maxWidth: '260px'
                 }}>
-                  <div style={{ fontWeight: 700, color: '#38bdf8', marginBottom: '3px' }}>{hoveredPoint.label}</div>
+                  <div style={{ fontWeight: 700, color: '#a9d5af', marginBottom: '3px' }}>{hoveredPoint.label}</div>
                   <div>Fill Rate: <strong>{hoveredPoint.fill_rate_pct}%</strong></div>
                   <div>Expected Cost: <strong>${hoveredPoint.expected_cost.toLocaleString()}</strong></div>
                   <div>Cost CVaR (95%): <strong>${hoveredPoint.cvar.toLocaleString()}</strong></div>
                   <div style={{ marginTop: '5px', paddingTop: '5px', borderTop: '1px solid rgba(255,255,255,0.15)' }}>
                     Role: <strong style={{ color: roleColor }}>{roleTitle}</strong>
                   </div>
-                  <div style={{ fontSize: '10px', color: '#cbd5e1', marginTop: '2px', lineHeight: 1.35 }}>
+                  <div style={{ fontSize: '10px', color: '#d5cbb9', marginTop: '2px', lineHeight: 1.35 }}>
                     {roleExplanation}
                   </div>
                 </div>
@@ -486,105 +497,107 @@ function RecoveryFrontierView({ inventory }) {
             })()}
           </div>
 
-          <div style={{ fontSize: '11px', color: '#475569', marginTop: '4px', borderTop: '1px solid #f1f5f9', paddingTop: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span>💡 <strong>Takeaway:</strong> Points on the blue line deliver the highest service level for the lowest operational cost.</span>
+          <div style={{ fontSize: '11px', color: '#586357', marginTop: '4px', borderTop: '1px solid #ebe4d6', paddingTop: '5px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ color: '#4b7f52', flexShrink: 0 }}><LeafIcon size={12} /></span>
+            <span><strong>Frontier Interpretation:</strong> Points along the curve deliver the highest service level for the lowest operational cost.</span>
           </div>
         </div>
 
         {/* Right Column: Resilience & Constrained Recovery Decision Panel */}
-        <div className="dashboard-card" style={{ display: 'flex', flexDirection: 'column', height: '100%', padding: '8px 12px', overflow: 'hidden' }}>
-          <div style={{ flexShrink: 0, marginBottom: '5px' }}>
-            <h3 className="card-title" style={{ margin: 0, fontSize: '14px' }}>
+        <div className="dashboard-card" style={{ display: 'flex', flexDirection: 'column', height: '100%', padding: '10px 14px', overflow: 'hidden' }}>
+          <div style={{ flexShrink: 0, marginBottom: '6px' }}>
+            <h3 className="card-title" style={{ margin: 0, fontSize: '14.5px' }}>
               Optimal Recovery Action
             </h3>
-            <p className="card-subtitle" style={{ margin: '1px 0 0 0', fontSize: '10.5px' }}>
+            <p className="card-subtitle" style={{ margin: '1px 0 0 0', fontSize: '11px' }}>
               Actionable supplier shift to maintain shelf availability under <strong>{currentScenario?.metadata?.name}</strong>
             </p>
           </div>
 
-          {/* 4 Summary Metric Cards (Horizontal 4-Column Strip to Save Space) */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '5px', marginBottom: '6px', flexShrink: 0 }}>
-            <div style={{ padding: '5px 6px', background: '#f8fafc', borderRadius: '5px', border: '1px solid #e2e8f0' }}>
-              <span style={{ fontSize: '8.5px', color: '#64748b', fontWeight: 600, textTransform: 'uppercase', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Baseline Service</span>
-              <h3 style={{ margin: '1px 0 0 0', fontSize: '14px', fontWeight: 700, color: (recoverySummary?.baseline_fill_rate_pct || 100) < minServiceLevel * 100 ? '#ef4444' : '#10b981' }}>
+          {/* 4 Summary Metric Cards */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px', marginBottom: '8px', flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
+            <div style={{ padding: '6px 7px', background: '#faf7f0', borderRadius: '9px', border: '1px solid #e7dfd1' }}>
+              <span style={{ fontSize: '8.5px', color: '#687366', fontWeight: 700, textTransform: 'uppercase', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Baseline Service</span>
+              <h3 style={{ fontFamily: 'var(--font-display)', margin: '1px 0 0 0', fontSize: '14px', fontWeight: 800, color: (recoverySummary?.baseline_fill_rate_pct || 100) < minServiceLevel * 100 ? '#b44c3d' : '#275d39' }}>
                 {recoverySummary ? `${recoverySummary.baseline_fill_rate_pct}%` : '--'}
               </h3>
-              <span style={{ fontSize: '8.5px', color: '#64748b', display: 'block', whiteSpace: 'nowrap' }}>At 90/10 Baseline</span>
+              <span style={{ fontSize: '8.5px', color: '#687366', display: 'block', whiteSpace: 'nowrap' }}>At 90/10 Baseline</span>
             </div>
 
-            <div style={{ padding: '5px 6px', background: '#f8fafc', borderRadius: '5px', border: '1px solid #e2e8f0' }}>
-              <span style={{ fontSize: '8.5px', color: '#64748b', fontWeight: 600, textTransform: 'uppercase', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Restored Service</span>
-              <h3 style={{ margin: '1px 0 0 0', fontSize: '14px', fontWeight: 700, color: '#10b981' }}>
+            <div style={{ padding: '6px 7px', background: '#faf7f0', borderRadius: '9px', border: '1px solid #e7dfd1' }}>
+              <span style={{ fontSize: '8.5px', color: '#687366', fontWeight: 700, textTransform: 'uppercase', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Restored Service</span>
+              <h3 style={{ fontFamily: 'var(--font-display)', margin: '1px 0 0 0', fontSize: '14px', fontWeight: 800, color: '#275d39' }}>
                 {recoverySummary ? `${recoverySummary.restored_fill_rate_pct}%` : '--'}
               </h3>
-              <span style={{ fontSize: '8.5px', color: '#059669', fontWeight: 500, display: 'block', whiteSpace: 'nowrap' }}>Target: &ge; {Math.round(minServiceLevel * 100)}%</span>
+              <span style={{ fontSize: '8.5px', color: '#4b7f52', fontWeight: 600, display: 'block', whiteSpace: 'nowrap' }}>Target: &ge; {Math.round(minServiceLevel * 100)}%</span>
             </div>
 
-            <div style={{ padding: '5px 6px', background: '#eff6ff', borderRadius: '5px', border: '1px solid #bfdbfe' }}>
-              <span style={{ fontSize: '8.5px', color: '#1e40af', fontWeight: 600, textTransform: 'uppercase', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Additional Spend (&Delta;C)</span>
-              <h3 style={{ margin: '1px 0 0 0', fontSize: '14px', fontWeight: 700, color: '#2563eb' }}>
+            <div style={{ padding: '6px 7px', background: '#eaf3f5', borderRadius: '9px', border: '1px solid #bdd6dd' }}>
+              <span style={{ fontSize: '8.5px', color: '#2e5461', fontWeight: 700, textTransform: 'uppercase', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Additional Spend (&Delta;C)</span>
+              <h3 style={{ fontFamily: 'var(--font-display)', margin: '1px 0 0 0', fontSize: '14px', fontWeight: 800, color: '#356676' }}>
                 {recoverySummary?.recovery_cost_premium !== null && recoverySummary?.recovery_cost_premium !== undefined
                   ? recoverySummary.recovery_cost_premium === 0
                     ? '$0.00'
                     : `+$${recoverySummary.recovery_cost_premium.toLocaleString()}`
                   : 'N/A'}
               </h3>
-              <span style={{ fontSize: '8.5px', color: '#1e40af', display: 'block', whiteSpace: 'nowrap' }} title="Extra cost to expedite orders">
+              <span style={{ fontSize: '8.5px', color: '#2e5461', display: 'block', whiteSpace: 'nowrap' }} title="Extra cost to expedite orders">
                 Extra cost to expedite
               </span>
             </div>
 
-            <div 
-              style={{ padding: '5px 6px', background: '#f8fafc', borderRadius: '5px', border: '1px solid #e2e8f0', cursor: 'help' }}
+            <div
+              style={{ padding: '6px 7px', background: '#f6faf5', borderRadius: '9px', border: '1px solid #c5d9c3', cursor: 'help' }}
               title="Disaster penalties and lost sales prevented by shifting volume."
             >
-              <span style={{ fontSize: '8.5px', color: '#64748b', fontWeight: 600, textTransform: 'uppercase', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <span style={{ fontSize: '8.5px', color: '#275d39', fontWeight: 700, textTransform: 'uppercase', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 Shortage Loss Avoided
               </span>
-              <h3 style={{ margin: '1px 0 0 0', fontSize: '14px', fontWeight: 700, color: '#16a34a' }}>
+              <h3 style={{ fontFamily: 'var(--font-display)', margin: '1px 0 0 0', fontSize: '14px', fontWeight: 800, color: '#275d39' }}>
                 {recoverySummary?.penalty_avoided
                   ? `-$${Math.round(recoverySummary.penalty_avoided).toLocaleString()}`
                   : '$0.00'}
               </h3>
-              <span style={{ fontSize: '8.5px', color: '#64748b', display: 'block', whiteSpace: 'nowrap' }}>
-                Penalties prevented ℹ️
+              <span style={{ fontSize: '8.5px', color: '#4b7f52', display: 'block', whiteSpace: 'nowrap' }}>
+                Penalties prevented
               </span>
             </div>
           </div>
 
-          {/* Compact Decision Recommendation Callout */}
+          {/* Decision Recommendation Callout */}
           <div style={{
-            background: recoverySummary?.is_feasible ? 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)' : '#fef2f2',
-            border: `1px solid ${recoverySummary?.is_feasible ? '#86efac' : '#fca5a5'}`,
-            borderRadius: '5px',
-            padding: '5px 8px',
-            marginBottom: '6px',
+            background: recoverySummary?.is_feasible ? '#eef6ef' : '#fff5f3',
+            border: `1.5px solid ${recoverySummary?.is_feasible ? '#a9d9b7' : '#f3b8ac'}`,
+            borderRadius: '10px',
+            padding: '7px 10px',
+            marginBottom: '8px',
             fontSize: '10.5px',
-            lineHeight: 1.35,
-            color: recoverySummary?.is_feasible ? '#166534' : '#991b1b',
+            lineHeight: 1.4,
+            color: recoverySummary?.is_feasible ? '#275d39' : '#963b2e',
             flexShrink: 0
           }}>
-            <div style={{ fontWeight: 700, marginBottom: '1px' }}>
-              {recoverySummary?.is_feasible ? '✅ Recovery Recommendation' : '⚠️ Infeasibility Alert'}
+            <div style={{ fontWeight: 700, marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '5px' }}>
+              {recoverySummary?.is_feasible ? <CheckCircleIcon size={13} /> : <AlertTriangleIcon size={13} />}
+              <span>{recoverySummary?.is_feasible ? 'Recovery Recommendation' : 'Infeasibility Alert'}</span>
             </div>
             {recoverySummary?.recommendation_text || 'Evaluating recovery plans...'}
           </div>
 
-          {/* 3-Tier Delay Severity Comparison Table (Fixed Fit, No Scrolling Needed) */}
-          <div style={{ flexShrink: 0, marginBottom: '2px' }}>
-            <h4 style={{ margin: 0, fontSize: '11px', fontWeight: 700, color: '#0f172a' }}>
+          {/* 3-Tier Delay Severity Comparison Table */}
+          <div style={{ flexShrink: 0, marginBottom: '4px' }}>
+            <h4 style={{ fontFamily: 'var(--font-display)', margin: 0, fontSize: '11.5px', fontWeight: 800, color: '#2d352c' }}>
               Disruption Scenario Comparison
             </h4>
           </div>
-          <div style={{ border: '1px solid #e2e8f0', borderRadius: '5px', overflow: 'hidden', flexShrink: 0 }}>
+          <div style={{ border: '1.5px solid #e7dfd1', borderRadius: '10px', overflow: 'hidden', flexShrink: 0 }}>
             <table className="modern-table" style={{ margin: 0, fontSize: '10.5px', width: '100%' }}>
-              <thead style={{ background: '#f8fafc' }}>
+              <thead style={{ background: '#f7f3ea' }}>
                 <tr>
-                  <th style={{ padding: '3.5px 6px', fontSize: '10px' }}>Delay Scenario</th>
-                  <th style={{ padding: '3.5px 6px', fontSize: '10px' }}>Baseline</th>
-                  <th style={{ padding: '3.5px 6px', fontSize: '10px' }}>Recovery Plan</th>
-                  <th style={{ padding: '3.5px 6px', fontSize: '10px' }}>Restored</th>
-                  <th style={{ padding: '3.5px 6px', fontSize: '10px' }} title="Extra cost to expedite orders">Extra Spend (&Delta;C)</th>
+                  <th style={{ padding: '4.5px 6px', fontSize: '10px' }}>Delay Scenario</th>
+                  <th style={{ padding: '4.5px 6px', fontSize: '10px' }}>Baseline</th>
+                  <th style={{ padding: '4.5px 6px', fontSize: '10px' }}>Recovery Plan</th>
+                  <th style={{ padding: '4.5px 6px', fontSize: '10px' }}>Restored</th>
+                  <th style={{ padding: '4.5px 6px', fontSize: '10px' }} title="Extra cost to expedite orders">Extra Spend (&Delta;C)</th>
                 </tr>
               </thead>
               <tbody>
@@ -598,28 +611,28 @@ function RecoveryFrontierView({ inventory }) {
                       key={scKey}
                       onClick={() => setActiveSeverity(scKey)}
                       style={{
-                        background: isCurrent ? '#eff6ff' : 'transparent',
+                        background: isCurrent ? '#f2f7f2' : 'transparent',
                         fontWeight: isCurrent ? 600 : 'normal',
                         cursor: 'pointer',
-                        borderLeft: isCurrent ? '3px solid #2563eb' : '3px solid transparent',
+                        borderLeft: isCurrent ? '3.5px solid #4b7f52' : '3.5px solid transparent',
                         transition: 'all 0.15s'
                       }}
                       title="Click to view this scenario on chart"
                     >
-                      <td style={{ padding: '3.5px 6px' }}>
-                        <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: scKey === 'normal' ? '#10b981' : scKey === 'moderate' ? '#f59e0b' : '#ef4444', marginRight: '5px' }}></span>
+                      <td style={{ padding: '4.5px 6px' }}>
+                        <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: scKey === 'normal' ? '#4b7f52' : scKey === 'moderate' ? '#d99b26' : '#d96b59', marginRight: '5px' }}></span>
                         {sc.metadata.name}
                       </td>
-                      <td style={{ padding: '3.5px 6px', color: rec.baseline_fill_rate_pct < minServiceLevel * 100 ? '#ef4444' : '#10b981' }}>
+                      <td style={{ padding: '4.5px 6px', color: rec.baseline_fill_rate_pct < minServiceLevel * 100 ? '#b44c3d' : '#275d39' }}>
                         {rec.baseline_fill_rate_pct}%
                       </td>
-                      <td style={{ padding: '3.5px 6px' }}>
+                      <td style={{ padding: '4.5px 6px' }}>
                         <strong>{rec.recovery_plan.label}</strong>
                       </td>
-                      <td style={{ padding: '3.5px 6px', color: '#059669', fontWeight: 600 }}>
+                      <td style={{ padding: '4.5px 6px', color: '#275d39', fontWeight: 600 }}>
                         {rec.restored_fill_rate_pct}%
                       </td>
-                      <td style={{ padding: '3.5px 6px', fontWeight: 700, color: rec.recovery_cost_premium > 0 ? '#2563eb' : '#64748b' }}>
+                      <td style={{ padding: '4.5px 6px', fontWeight: 700, color: rec.recovery_cost_premium > 0 ? '#356676' : '#687366' }}>
                         {rec.recovery_cost_premium !== null && rec.recovery_cost_premium !== undefined
                           ? rec.recovery_cost_premium === 0
                             ? '$0.00'
@@ -633,8 +646,8 @@ function RecoveryFrontierView({ inventory }) {
             </table>
           </div>
 
-          <div style={{ marginTop: '4px', fontSize: '9px', color: '#64748b', flexShrink: 0 }}>
-            💡 <em>Click any row above to inspect its optimal curve on the left.</em>
+          <div style={{ marginTop: '5px', fontSize: '9.5px', color: '#687366', flexShrink: 0 }}>
+            <em>Click any row above to inspect its Pareto curve on the left.</em>
           </div>
         </div>
       </div>

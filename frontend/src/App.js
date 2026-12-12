@@ -324,15 +324,16 @@ function App() {
           <div className="page-header-row">
             <div>
               <h1 className="page-title">
-                {activeTab === 'dashboard' && 'Inventory Manager Dashboard'}
-                {activeTab === 'inventory' && 'Manage Inventory Data'}
+                {activeTab === 'dashboard' && 'Inventory Overview'}
+                {activeTab === 'inventory' && 'Inventory Data'}
                 {activeTab === 'simulation' && 'Supplier Parameters & Risk Simulation'}
                 {activeTab === 'whatif' && 'What-If Scenario Analysis'}
+                {activeTab === 'rsrf' && 'Disruption Recovery Frontier'}
                 {activeTab === 'forecast' && 'Demand Forecast'}
                 {activeTab === 'reports' && 'Reports & Performance Metrics'}
               </h1>
               <p className="page-subtitle">
-                Monitor inventory, suppliers and demand forecasts to make better decisions.
+                Monitor stock levels, dual-supplier allocations, and demand forecasts.
               </p>
             </div>
             <div className="header-status-badge">
@@ -346,7 +347,7 @@ function App() {
 
           {/* Tab Views */}
           {activeTab === 'dashboard' && (
-            <DashboardView setActiveTab={setActiveTab} />
+            <DashboardView setActiveTab={setActiveTab} inventory={inventory} />
           )}
 
           {activeTab === 'inventory' && (

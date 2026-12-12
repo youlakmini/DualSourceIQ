@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { DownloadIcon, FlaskIcon, TrendingIcon, LeafIcon } from './Icons';
 
 // Fallback products if database connection is pending
 const DEFAULT_PRODUCTS = [
@@ -240,8 +241,8 @@ function ForecastView({ onTestInWhatIf }) {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <label className="form-label" style={{ margin: 0, fontWeight: 600, fontSize: '12px', color: '#475569' }}>Horizon:</label>
-              <div style={{ display: 'inline-flex', gap: '3px', backgroundColor: '#f1f5f9', padding: '3px', borderRadius: '7px' }}>
+              <label className="form-label" style={{ margin: 0, fontWeight: 600, fontSize: '12px', color: '#465045' }}>Horizon:</label>
+              <div style={{ display: 'inline-flex', gap: '3px', backgroundColor: '#f4efe4', padding: '3px', borderRadius: '999px', border: '1px solid #e7dfd1' }}>
                 {[
                   { value: '30_days', label: 'Next 30 Days' },
                   { value: '4_weeks', label: 'Next 4 Weeks' },
@@ -255,15 +256,14 @@ function ForecastView({ onTestInWhatIf }) {
                       type="button"
                       onClick={() => setPeriod(opt.value)}
                       style={{
-                        padding: '4px 10px',
+                        padding: '4px 11px',
                         fontSize: '11.5px',
-                        fontWeight: isActive ? 600 : 500,
-                        borderRadius: '5px',
+                        fontWeight: isActive ? 700 : 600,
+                        borderRadius: '999px',
                         border: 'none',
                         cursor: 'pointer',
-                        backgroundColor: isActive ? '#2563eb' : 'transparent',
-                        color: isActive ? '#ffffff' : '#475569',
-                        boxShadow: isActive ? '0 1px 3px rgba(37,99,235,0.25)' : 'none',
+                        backgroundColor: isActive ? '#4b7f52' : 'transparent',
+                        color: isActive ? '#ffffff' : '#586357',
                         transition: 'all 0.15s ease'
                       }}
                     >
@@ -277,7 +277,8 @@ function ForecastView({ onTestInWhatIf }) {
 
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
             <button className="btn-secondary" onClick={handleExportCSV} style={{ padding: '5px 12px', fontSize: '12px' }} title="Download Forecast Data CSV">
-              <span>📥 Export CSV</span>
+              <DownloadIcon size={13} />
+              <span>Export CSV</span>
             </button>
           </div>
         </div>
@@ -289,22 +290,22 @@ function ForecastView({ onTestInWhatIf }) {
         <div className="dashboard-card" style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', padding: '12px 16px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexShrink: 0 }}>
             <div>
-              <h4 style={{ margin: 0, fontSize: '14.5px', fontWeight: '700', color: '#0f172a' }}>
+              <h4 style={{ fontFamily: 'var(--font-display)', margin: 0, fontSize: '14.5px', fontWeight: '800', color: '#2d352c' }}>
                 Demand Forecast vs. Actual: {currentProduct.name}
               </h4>
-              <span style={{ fontSize: '11px', color: '#64748b' }}>
+              <span style={{ fontSize: '11px', color: '#687366' }}>
                 SKU: {currentProduct.sku} &bull; Category: {currentProduct.category}
               </span>
             </div>
 
             {/* Legend */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', fontSize: '12px', fontWeight: '500' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', fontSize: '12px', fontWeight: '600', color: '#465045' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                <span style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: '#2563eb', display: 'inline-block' }}></span>
+                <span style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: '#4a7c8c', display: 'inline-block' }}></span>
                 <span>Forecast</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                <span style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: '#10b981', display: 'inline-block' }}></span>
+                <span style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: '#4b7f52', display: 'inline-block' }}></span>
                 <span>Actual</span>
               </div>
             </div>
@@ -326,15 +327,15 @@ function ForecastView({ onTestInWhatIf }) {
                       y1={yPos} 
                       x2={chartWidth - padding.right} 
                       y2={yPos} 
-                      stroke="#e2e8f0" 
+                      stroke="#ebe4d6" 
                       strokeDasharray="4 4" 
                       strokeWidth="1" 
                     />
                     <text 
                       x={padding.left - 10} 
                       y={yPos + 5} 
-                      fill="#475569" 
-                      fontSize="13" 
+                      fill="#687366" 
+                      fontSize="12.5" 
                       fontWeight="600"
                       textAnchor="end"
                       fontFamily="monospace"
@@ -351,34 +352,32 @@ function ForecastView({ onTestInWhatIf }) {
                 y1={padding.top + graphHeight} 
                 x2={chartWidth - padding.right} 
                 y2={padding.top + graphHeight} 
-                stroke="#cbd5e1" 
+                stroke="#d9cfbe" 
                 strokeWidth="1.5" 
               />
 
-              {/* X-axis Labels with Smart Spacing (Bigger & Clearer) */}
+              {/* X-axis Labels */}
               {forecastData.map((d, i) => {
                 const total = forecastData.length;
-                // If more than 14 points (e.g. 30 days), show every 5th day and the first & last day (D1, D5, D10, D15, D20, D25, D30)
                 const showLabel = total <= 14 || i === 0 || (i + 1) % 5 === 0 || i === total - 1;
                 if (!showLabel) return null;
 
                 const xPos = getX(i, total);
                 return (
                   <g key={i}>
-                    {/* Small axis tick mark */}
                     <line
                       x1={xPos}
                       y1={padding.top + graphHeight}
                       x2={xPos}
                       y2={padding.top + graphHeight + 5}
-                      stroke="#94a3b8"
+                      stroke="#b9ae9a"
                       strokeWidth="1.5"
                     />
                     <text 
                       x={xPos} 
                       y={chartHeight - 8} 
-                      fill="#1e293b" 
-                      fontSize="13" 
+                      fill="#2d352c" 
+                      fontSize="12.5" 
                       textAnchor="middle" 
                       fontWeight="700"
                     >
@@ -388,23 +387,23 @@ function ForecastView({ onTestInWhatIf }) {
                 );
               })}
 
-              {/* Actual Line (Green) */}
+              {/* Actual Line (Matcha Green) */}
               {actualPathStr && (
                 <path 
                   d={actualPathStr} 
                   fill="none" 
-                  stroke="#10b981" 
+                  stroke="#4b7f52" 
                   strokeWidth="2.5" 
                   strokeLinecap="round" 
                   strokeLinejoin="round" 
                 />
               )}
 
-              {/* Forecast Line (Blue) */}
+              {/* Forecast Line (Dusty Teal) */}
               <path 
                 d={forecastPathStr} 
                 fill="none" 
-                stroke="#2563eb" 
+                stroke="#4a7c8c" 
                 strokeWidth="2.5" 
                 strokeLinecap="round" 
                 strokeLinejoin="round" 
@@ -417,7 +416,7 @@ function ForecastView({ onTestInWhatIf }) {
                   cx={p.x} 
                   cy={p.y} 
                   r="4" 
-                  fill="#10b981" 
+                  fill="#4b7f52" 
                   stroke="#ffffff" 
                   strokeWidth="1.5" 
                   style={{ cursor: 'pointer' }}
@@ -433,7 +432,7 @@ function ForecastView({ onTestInWhatIf }) {
                   cx={p.x} 
                   cy={p.y} 
                   r="4.5" 
-                  fill="#2563eb" 
+                  fill="#4a7c8c" 
                   stroke="#ffffff" 
                   strokeWidth="2" 
                   style={{ cursor: 'pointer' }}
@@ -444,20 +443,20 @@ function ForecastView({ onTestInWhatIf }) {
 
               {/* Hover Tooltip */}
               {hoveredPoint && (
-                <g transform={`translate(${Math.min(hoveredPoint.x, chartWidth - 130)}, ${Math.max(hoveredPoint.y - 42, 8)})`}>
+                <g transform={`translate(${Math.min(hoveredPoint.x, chartWidth - 134)}, ${Math.max(hoveredPoint.y - 44, 8)})`}>
                   <rect 
                     x="0" 
                     y="0" 
-                    width="120" 
-                    height="36" 
-                    rx="5" 
-                    fill="#0f172a" 
-                    opacity="0.9" 
+                    width="126" 
+                    height="38" 
+                    rx="8" 
+                    fill="#2d352c" 
+                    opacity="0.95" 
                   />
-                  <text x="8" y="14" fill="#94a3b8" fontSize="10">
+                  <text x="9" y="14" fill="#d5cbb9" fontSize="10">
                     {hoveredPoint.label} ({hoveredPoint.type})
                   </text>
-                  <text x="8" y="28" fill="#38bdf8" fontSize="12" fontWeight="700">
+                  <text x="9" y="29" fill="#a9d5af" fontSize="12" fontWeight="700">
                     {hoveredPoint.type === 'Forecast' ? hoveredPoint.forecast : hoveredPoint.actual} units
                   </text>
                 </g>
@@ -465,14 +464,12 @@ function ForecastView({ onTestInWhatIf }) {
             </svg>
           </div>
 
-          {/* Executive Summary Takeaway & Seamless Action Card */}
+          {/* Summary Takeaway & Action Card */}
           <div style={{
             padding: '10px 14px',
-            background: trendPct >= 0 
-              ? 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)' 
-              : 'linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%)',
-            borderRadius: '8px',
-            border: trendPct >= 0 ? '1px solid #86efac' : '1px solid #fca5a5',
+            background: trendPct >= 0 ? '#eef6ef' : '#fff5f3',
+            borderRadius: '11px',
+            border: trendPct >= 0 ? '1.5px solid #a9d9b7' : '1.5px solid #f3b8ac',
             marginTop: 'auto',
             display: 'flex',
             alignItems: 'center',
@@ -482,28 +479,30 @@ function ForecastView({ onTestInWhatIf }) {
           }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', flex: 1, minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <strong style={{ fontSize: '12px', color: trendPct >= 0 ? '#15803d' : '#b91c1c' }}>
-                  📈 Demand Outlook:
+                <strong style={{ fontSize: '12px', color: trendPct >= 0 ? '#275d39' : '#963b2e', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                  <TrendingIcon />
+                  <span>Demand Outlook:</span>
                 </strong>
-                <span style={{ fontSize: '12px', color: trendPct >= 0 ? '#166534' : '#991b1b', fontWeight: 600 }}>
+                <span style={{ fontSize: '12px', color: trendPct >= 0 ? '#275d39' : '#963b2e', fontWeight: 600 }}>
                   Demand is projected to {trendPct >= 0 ? `rise by +${trendPct}%` : `soften by ${trendPct}%`} over the {
                     period === '8_weeks' ? 'next 8 weeks' :
                     period === '12_weeks' ? 'quarter' :
                     period === '4_weeks' ? 'next 4 weeks' : 'next 30 days'
                   }. Expected run rate: {averageWeekly.toLocaleString()} units/{period.includes('day') ? 'day' : 'week'}.
                 </span>
-                <span style={{ fontSize: '10px', color: '#166534', background: '#ffffff', padding: '1px 6px', borderRadius: '4px', fontWeight: 600, border: '1px solid #86efac', whiteSpace: 'nowrap' }}>
-                  ✓ {avgAccuracy}% Verified
+                <span style={{ fontSize: '10px', color: '#275d39', background: '#ffffff', padding: '1px 7px', borderRadius: '999px', fontWeight: 700, border: '1px solid #a9d9b7', whiteSpace: 'nowrap' }}>
+                  {avgAccuracy}% Verified
                 </span>
               </div>
-              <div style={{ fontSize: '11px', color: '#475569' }}>
+              <div style={{ fontSize: '11px', color: '#586357', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                <span style={{ color: '#4b7f52', flexShrink: 0 }}><LeafIcon size={12} /></span>
                 {trendPct >= 0 ? (
                   <span>
-                    💡 <strong>Sourcing Impact:</strong> Projected demand is accelerating. Click to test if your current supplier contracts and backup buffer can handle this surge.
+                    <strong>Sourcing Impact:</strong> Projected demand is accelerating. Stress-test whether supplier contracts and buffer stock handle this surge.
                   </span>
                 ) : (
                   <span>
-                    💡 <strong>Sourcing Impact:</strong> Projected demand is easing. Click to test adjusting order splits to minimize holding costs.
+                    <strong>Sourcing Impact:</strong> Projected demand is easing. Test adjusting order splits to lower holding costs.
                   </span>
                 )}
               </div>
@@ -515,19 +514,13 @@ function ForecastView({ onTestInWhatIf }) {
               style={{ 
                 padding: '7px 13px', 
                 fontSize: '11.5px', 
-                fontWeight: 600,
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
-                boxShadow: '0 2px 5px rgba(37, 99, 235, 0.25)',
-                cursor: 'pointer',
                 whiteSpace: 'nowrap',
                 flexShrink: 0
               }} 
               title={`Test ${currentProduct.name} in What-If Sourcing Analysis with ${trendPct >= 0 ? '+' : ''}${trendPct}% forecasted demand surge`}
             >
-              <span>⚡ Stress-Test in What-If ({trendPct >= 0 ? `+${trendPct}%` : `${trendPct}%`}) →</span>
+              <FlaskIcon />
+              <span>Stress-Test in What-If ({trendPct >= 0 ? `+${trendPct}%` : `${trendPct}%`})</span>
             </button>
           </div>
         </div>
@@ -535,58 +528,58 @@ function ForecastView({ onTestInWhatIf }) {
         {/* Right Column: KPIs & Details Table Card */}
         <div className="dashboard-card" style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', padding: '12px 16px' }}>
           {/* 4 KPI Cards in a 2x2 grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '10px', flexShrink: 0 }}>
-            <div style={{ padding: '10px 12px', backgroundColor: '#f8fafc', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
-              <span style={{ fontSize: '10.5px', color: '#64748b', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.02em' }}>Forecast Demand</span>
-              <h3 style={{ margin: '3px 0 1px 0', fontSize: '18px', fontWeight: '700', color: '#0f172a' }}>
-                {totalForecastDemand.toLocaleString()} <span style={{ fontSize: '12px', fontWeight: '500', color: '#64748b' }}>units</span>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '10px', flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
+            <div style={{ padding: '10px 12px', backgroundColor: '#faf7f0', borderRadius: '10px', border: '1.5px solid #e7dfd1' }}>
+              <span style={{ fontSize: '10.5px', color: '#687366', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.02em' }}>Forecast Demand</span>
+              <h3 style={{ fontFamily: 'var(--font-display)', margin: '3px 0 1px 0', fontSize: '18px', fontWeight: '800', color: '#2d352c' }}>
+                {totalForecastDemand.toLocaleString()} <span style={{ fontSize: '12px', fontWeight: '600', color: '#687366' }}>units</span>
               </h3>
-              <span style={{ fontSize: '10.5px', color: '#2563eb', fontWeight: '500' }}>Total Horizon Demand</span>
+              <span style={{ fontSize: '10.5px', color: '#4a7c8c', fontWeight: '600' }}>Total Horizon Demand</span>
             </div>
 
-            <div style={{ padding: '10px 12px', backgroundColor: '#f8fafc', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
-              <span style={{ fontSize: '10.5px', color: '#64748b', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.02em' }}>
+            <div style={{ padding: '10px 12px', backgroundColor: '#faf7f0', borderRadius: '10px', border: '1.5px solid #e7dfd1' }}>
+              <span style={{ fontSize: '10.5px', color: '#687366', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.02em' }}>
                 {period.includes('day') ? 'Average Daily' : 'Average Weekly'}
               </span>
-              <h3 style={{ margin: '3px 0 1px 0', fontSize: '18px', fontWeight: '700', color: '#0f172a' }}>
-                {averageWeekly.toLocaleString()} <span style={{ fontSize: '12px', fontWeight: '500', color: '#64748b' }}>units</span>
+              <h3 style={{ fontFamily: 'var(--font-display)', margin: '3px 0 1px 0', fontSize: '18px', fontWeight: '800', color: '#2d352c' }}>
+                {averageWeekly.toLocaleString()} <span style={{ fontSize: '12px', fontWeight: '600', color: '#687366' }}>units</span>
               </h3>
-              <span style={{ fontSize: '10.5px', color: '#64748b' }}>Velocity run-rate</span>
+              <span style={{ fontSize: '10.5px', color: '#687366' }}>Velocity run-rate</span>
             </div>
 
-            <div style={{ padding: '10px 12px', backgroundColor: '#f8fafc', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
-              <span style={{ fontSize: '10.5px', color: '#64748b', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.02em' }}>Demand Trend</span>
-              <h3 style={{ margin: '3px 0 1px 0', fontSize: '17px', fontWeight: '700', color: trendPct >= 0 ? '#166534' : '#b91c1c' }}>
+            <div style={{ padding: '10px 12px', backgroundColor: '#faf7f0', borderRadius: '10px', border: '1.5px solid #e7dfd1' }}>
+              <span style={{ fontSize: '10.5px', color: '#687366', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.02em' }}>Demand Trend</span>
+              <h3 style={{ fontFamily: 'var(--font-display)', margin: '3px 0 1px 0', fontSize: '17px', fontWeight: '800', color: trendPct >= 0 ? '#275d39' : '#963b2e' }}>
                 {trendPct >= 0 ? 'Increasing ↗' : 'Decreasing ↘'}
               </h3>
-              <span style={{ fontSize: '10.5px', color: trendPct >= 0 ? '#16a34a' : '#ef4444', fontWeight: '500' }}>
+              <span style={{ fontSize: '10.5px', color: trendPct >= 0 ? '#4b7f52' : '#b44c3d', fontWeight: '600' }}>
                 {trendPct >= 0 ? `+${trendPct}% projected growth` : `${trendPct}% projected drop`}
               </span>
             </div>
 
-            <div style={{ padding: '10px 12px', backgroundColor: '#f8fafc', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
-              <span style={{ fontSize: '10.5px', color: '#64748b', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.02em' }}>Forecast Accuracy</span>
-              <h3 style={{ margin: '3px 0 1px 0', fontSize: '18px', fontWeight: '700', color: '#2563eb' }}>
+            <div style={{ padding: '10px 12px', backgroundColor: '#faf7f0', borderRadius: '10px', border: '1.5px solid #e7dfd1' }}>
+              <span style={{ fontSize: '10.5px', color: '#687366', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.02em' }}>Forecast Accuracy</span>
+              <h3 style={{ fontFamily: 'var(--font-display)', margin: '3px 0 1px 0', fontSize: '18px', fontWeight: '800', color: '#4b7f52' }}>
                 {avgAccuracy}%
               </h3>
-              <span style={{ fontSize: '10.5px', color: '#64748b' }}>Confidence Score</span>
+              <span style={{ fontSize: '10.5px', color: '#687366' }}>Confidence Score</span>
             </div>
           </div>
 
-          {/* Table Breakdown (Scrolls internally inside right column) */}
+          {/* Table Breakdown */}
           <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', flexShrink: 0 }}>
-              <h4 style={{ margin: 0, fontSize: '13px', fontWeight: '700', color: '#0f172a' }}>
+              <h4 style={{ fontFamily: 'var(--font-display)', margin: 0, fontSize: '13.5px', fontWeight: '800', color: '#2d352c' }}>
                 Period-by-Period Breakdown
               </h4>
-              <span style={{ fontSize: '10.5px', color: '#64748b' }}>
+              <span style={{ fontSize: '10.5px', color: '#687366' }}>
                 Estimated Range Buffer
               </span>
             </div>
 
-            <div style={{ flex: 1, overflowY: 'auto', border: '1px solid #f1f5f9', borderRadius: '6px' }}>
+            <div style={{ flex: 1, overflowY: 'auto', border: '1.5px solid #e7dfd1', borderRadius: '10px' }}>
               <table className="modern-table">
-                <thead style={{ position: 'sticky', top: 0, zIndex: 5, backgroundColor: '#f8fafc' }}>
+                <thead style={{ position: 'sticky', top: 0, zIndex: 5, backgroundColor: '#f7f3ea' }}>
                   <tr>
                     <th>Period</th>
                     <th>Forecast</th>
@@ -600,21 +593,21 @@ function ForecastView({ onTestInWhatIf }) {
                       <td style={{ fontWeight: '600' }}>{d.label}</td>
                       <td>
                         <strong>{d.forecast.toLocaleString()}</strong>{' '}
-                        <span style={{ fontSize: '10.5px', color: '#64748b' }}>units</span>
+                        <span style={{ fontSize: '10.5px', color: '#687366' }}>units</span>
                       </td>
                       <td>
                         {d.actual !== null ? (
                           <span>
                             {d.actual.toLocaleString()}{' '}
-                            <span style={{ fontSize: '10.5px', color: '#64748b' }}>units</span>
+                            <span style={{ fontSize: '10.5px', color: '#687366' }}>units</span>
                           </span>
                         ) : (
-                          <span style={{ fontSize: '10.5px', color: '#64748b', background: '#f1f5f9', padding: '2px 7px', borderRadius: '4px', fontWeight: 500 }}>
+                          <span style={{ fontSize: '10.5px', color: '#687366', background: '#f4efe4', padding: '2px 8px', borderRadius: '999px', fontWeight: 600 }}>
                             Upcoming
                           </span>
                         )}
                       </td>
-                      <td style={{ fontFamily: 'monospace', fontSize: '11.5px', color: '#334155' }}>
+                      <td style={{ fontFamily: 'monospace', fontSize: '11.5px', color: '#465045' }}>
                         {d.lowerBound.toLocaleString()} - {d.upperBound.toLocaleString()} units
                       </td>
                     </tr>

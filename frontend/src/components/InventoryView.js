@@ -22,7 +22,7 @@ function InventoryView({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '10px', flexShrink: 0 }}>
         <div>
           <h3 className="card-title" style={{ margin: 0 }}>Inventory Stock Overview</h3>
-          <span style={{ fontSize: '12px', color: '#64748b' }}>Showing {filteredInventory.length} configured inventory items</span>
+          <span style={{ fontSize: '12px', color: '#687366' }}>Showing {filteredInventory.length} configured inventory items</span>
         </div>
         <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
           <input 
@@ -45,7 +45,7 @@ function InventoryView({
           <div className="modal-dialog">
             <div className="modal-header">
               <h3>Add Inventory Item</h3>
-              <button onClick={() => setShowAddModal(false)} style={{ background: 'none', border: 'none', fontSize: '20px', cursor: 'pointer', color: '#94a3b8' }}>&times;</button>
+              <button onClick={() => setShowAddModal(false)} style={{ background: 'none', border: 'none', fontSize: '20px', cursor: 'pointer', color: '#687366' }}>&times;</button>
             </div>
             <div className="modal-body">
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '16px' }}>
@@ -79,7 +79,7 @@ function InventoryView({
                 </div>
               </div>
 
-              <h4 style={{ fontSize: '13px', fontWeight: '600', color: '#0f172a', margin: '0 0 10px 0', borderTop: '1px solid #e2e8f0', paddingTop: '12px' }}>
+              <h4 style={{ fontSize: '13px', fontWeight: '700', color: '#2d352c', margin: '0 0 10px 0', borderTop: '1px solid #e7dfd1', paddingTop: '12px' }}>
                 Simulation & Cost Parameters
               </h4>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
@@ -102,9 +102,9 @@ function InventoryView({
       )}
 
       {/* Scrollable Table Viewport with Sticky Header */}
-      <div style={{ flex: 1, overflowY: 'auto', border: '1px solid #f1f5f9', borderRadius: '6px' }}>
+      <div style={{ flex: 1, overflowY: 'auto', border: '1.5px solid #e7dfd1', borderRadius: '10px' }}>
         <table className="modern-table">
-          <thead style={{ position: 'sticky', top: 0, zIndex: 5, backgroundColor: '#f8fafc' }}>
+          <thead style={{ position: 'sticky', top: 0, zIndex: 5, backgroundColor: '#f7f3ea' }}>
             <tr>
               <th>Item Name</th>
               <th>SKU</th>
@@ -133,7 +133,7 @@ function InventoryView({
               return (
                 <tr key={item.id}>
                   {editingId === item.id ? (
-                    <td colSpan="7" style={{ padding: '12px', backgroundColor: '#f8fafc' }}>
+                    <td colSpan="7" style={{ padding: '12px', backgroundColor: '#faf7ef' }}>
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '8px', marginBottom: '8px' }}>
                         <label className="form-group"><span className="form-label">Name</span><input type="text" className="form-input" name="name" value={editFormData.name} onChange={handleEditChange} /></label>
                         <label className="form-group"><span className="form-label">SKU</span><input type="text" className="form-input" name="sku" value={editFormData.sku} onChange={handleEditChange} /></label>
@@ -160,7 +160,7 @@ function InventoryView({
                   ) : (
                     <>
                       <td style={{ fontWeight: '600' }}>{item.name}</td>
-                      <td style={{ color: '#64748b', fontFamily: 'monospace' }}>{item.sku.substring(0, 16)}</td>
+                      <td style={{ color: '#687366', fontFamily: 'monospace' }}>{item.sku.substring(0, 16)}</td>
                       <td><strong>{item.on_hand_stock}</strong> units</td>
                       <td>{item.reorder_point}</td>
                       <td>{item.safety_stock}</td>
@@ -171,9 +171,9 @@ function InventoryView({
                         </span>
                       </td>
                       <td>
-                        <button onClick={() => handleEditClick(item)} style={{ background: 'none', border: 'none', color: '#2563eb', fontWeight: '500', cursor: 'pointer', marginRight: '8px' }}>Edit</button>
-                        <span style={{ color: '#cbd5e1' }}>|</span>
-                        <button onClick={() => handleDeleteClick(item.id)} style={{ background: 'none', border: 'none', color: '#ef4444', fontWeight: '500', cursor: 'pointer', marginLeft: '8px' }}>Delete</button>
+                        <button onClick={() => handleEditClick(item)} style={{ background: 'none', border: 'none', color: '#4b7f52', fontWeight: '600', cursor: 'pointer', marginRight: '8px' }}>Edit</button>
+                        <span style={{ color: '#d9cfbe' }}>|</span>
+                        <button onClick={() => handleDeleteClick(item.id)} style={{ background: 'none', border: 'none', color: '#b44c3d', fontWeight: '600', cursor: 'pointer', marginLeft: '8px' }}>Delete</button>
                       </td>
                     </>
                   )}
@@ -183,7 +183,7 @@ function InventoryView({
           </tbody>
         </table>
         {filteredInventory.length === 0 && (
-          <p style={{ textAlign: 'center', padding: '24px', color: '#64748b' }}>No inventory items matched your search query.</p>
+          <p style={{ textAlign: 'center', padding: '24px', color: '#687366' }}>No inventory items matched your search query.</p>
         )}
       </div>
     </div>

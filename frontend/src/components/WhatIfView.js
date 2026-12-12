@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FlaskIcon, CheckCircleIcon, AlertTriangleIcon, LeafIcon } from './Icons';
 
 function WhatIfView({
   params,
@@ -13,9 +14,8 @@ function WhatIfView({
 }) {
   const [activePreset, setActivePreset] = useState(null);
 
-  // Wrapper to allow users to tweak any parameter freely while updating preset state
   const onFieldChange = (e) => {
-    setActivePreset(null); // Indicates user has customized parameters
+    setActivePreset(null);
     handleSimChange(e);
   };
 
@@ -25,12 +25,13 @@ function WhatIfView({
       handleSimChange({ target: { name: fieldName, value: presetValues[fieldName] } });
     });
   };
+
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '1.05fr 1.25fr', gap: '14px', height: '100%', flex: 1, minHeight: 0, overflow: 'hidden' }}>
       {/* Left Column: What-If Parameters Card */}
       <div className="dashboard-card" style={{ display: 'flex', flexDirection: 'column', height: '100%', overflowY: 'auto', padding: '14px 18px' }}>
         <div style={{ marginBottom: '8px', flexShrink: 0 }}>
-          <h3 className="card-title" style={{ margin: 0, fontSize: '15px' }}>
+          <h3 className="card-title" style={{ margin: 0, fontSize: '15.5px' }}>
             What-If Scenario Simulation
           </h3>
           <p className="card-subtitle" style={{ margin: '2px 0 0 0', fontSize: '11.5px' }}>
@@ -38,9 +39,9 @@ function WhatIfView({
           </p>
         </div>
 
-        {/* Minimalist Floating Scenario Chips (No Heavy Outer Box) */}
+        {/* Soft Scenario Preset Pills */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap', marginBottom: '12px', flexShrink: 0 }}>
-          <span style={{ fontSize: '11px', fontWeight: 600, color: '#64748b', marginRight: '2px' }}>Presets:</span>
+          <span style={{ fontSize: '11px', fontWeight: 700, color: '#687366', marginRight: '2px' }}>Presets:</span>
           <button
             type="button"
             onClick={() => applyPreset('normal', {
@@ -51,20 +52,19 @@ function WhatIfView({
             })}
             style={{
               fontSize: '11px',
-              padding: '3px 9px',
-              borderRadius: '12px',
+              padding: '3.5px 10px',
+              borderRadius: '999px',
               border: '1.5px solid',
-              borderColor: activePreset === 'normal' ? '#2563eb' : '#cbd5e1',
-              background: activePreset === 'normal' ? '#2563eb' : '#ffffff',
-              color: activePreset === 'normal' ? '#ffffff' : '#334155',
+              borderColor: activePreset === 'normal' ? '#4b7f52' : '#d9cfbe',
+              background: activePreset === 'normal' ? '#4b7f52' : '#fffefb',
+              color: activePreset === 'normal' ? '#ffffff' : '#2d352c',
               cursor: 'pointer',
-              fontWeight: activePreset === 'normal' ? 700 : 500,
-              boxShadow: activePreset === 'normal' ? '0 1px 4px rgba(37, 99, 235, 0.3)' : 'none',
+              fontWeight: 700,
               transition: 'all 0.15s'
             }}
             title="Standard operational baseline (0% surge, 7d lead time, λ=0.5)"
           >
-            📦 Normal
+            Normal
           </button>
           <button
             type="button"
@@ -75,20 +75,19 @@ function WhatIfView({
             })}
             style={{
               fontSize: '11px',
-              padding: '3px 9px',
-              borderRadius: '12px',
+              padding: '3.5px 10px',
+              borderRadius: '999px',
               border: '1.5px solid',
-              borderColor: activePreset === 'demand_surge' ? '#ea580c' : '#fed7aa',
-              background: activePreset === 'demand_surge' ? '#ea580c' : '#fff7ed',
-              color: activePreset === 'demand_surge' ? '#ffffff' : '#c2410c',
+              borderColor: activePreset === 'demand_surge' ? '#d99b26' : '#f1d08a',
+              background: activePreset === 'demand_surge' ? '#d99b26' : '#fffaf0',
+              color: activePreset === 'demand_surge' ? '#ffffff' : '#855814',
               cursor: 'pointer',
-              fontWeight: activePreset === 'demand_surge' ? 700 : 500,
-              boxShadow: activePreset === 'demand_surge' ? '0 1px 4px rgba(234, 88, 12, 0.3)' : 'none',
+              fontWeight: 700,
               transition: 'all 0.15s'
             }}
             title="Sudden +25% market demand spike"
           >
-            🔥 +25% Demand
+            +25% Demand
           </button>
           <button
             type="button"
@@ -99,20 +98,19 @@ function WhatIfView({
             })}
             style={{
               fontSize: '11px',
-              padding: '3px 9px',
-              borderRadius: '12px',
+              padding: '3.5px 10px',
+              borderRadius: '999px',
               border: '1.5px solid',
-              borderColor: activePreset === 'delay' ? '#dc2626' : '#fecaca',
-              background: activePreset === 'delay' ? '#dc2626' : '#fef2f2',
-              color: activePreset === 'delay' ? '#ffffff' : '#b91c1c',
+              borderColor: activePreset === 'delay' ? '#d96b59' : '#f3b8ac',
+              background: activePreset === 'delay' ? '#d96b59' : '#fff5f3',
+              color: activePreset === 'delay' ? '#ffffff' : '#963b2e',
               cursor: 'pointer',
-              fontWeight: activePreset === 'delay' ? 700 : 500,
-              boxShadow: activePreset === 'delay' ? '0 1px 4px rgba(220, 38, 38, 0.3)' : 'none',
+              fontWeight: 700,
               transition: 'all 0.15s'
             }}
             title="Supplier delayed by 5 days (12d total)"
           >
-            🚢 +5d Delay
+            +5d Delay
           </button>
           <button
             type="button"
@@ -124,24 +122,23 @@ function WhatIfView({
             })}
             style={{
               fontSize: '11px',
-              padding: '3px 9px',
-              borderRadius: '12px',
+              padding: '3.5px 10px',
+              borderRadius: '999px',
               border: '1.5px solid',
-              borderColor: activePreset === 'severe' ? '#be185d' : '#fbcfe8',
-              background: activePreset === 'severe' ? '#be185d' : '#fdf2f8',
-              color: activePreset === 'severe' ? '#ffffff' : '#9d174d',
+              borderColor: activePreset === 'severe' ? '#963b2e' : '#e6aba0',
+              background: activePreset === 'severe' ? '#963b2e' : '#fde9e4',
+              color: activePreset === 'severe' ? '#ffffff' : '#7c2e23',
               cursor: 'pointer',
-              fontWeight: activePreset === 'severe' ? 700 : 500,
-              boxShadow: activePreset === 'severe' ? '0 1px 4px rgba(190, 24, 93, 0.3)' : 'none',
+              fontWeight: 700,
               transition: 'all 0.15s'
             }}
             title="Severe crisis: +30% demand, 14 days delay, λ=0.8"
           >
-            ⚡ Severe Crisis
+            Severe Crisis
           </button>
           {activePreset === null && (params.demand_modifier_pct !== 0 || params.regular_lead_time_mean !== 7) && (
-            <span style={{ fontSize: '10.5px', color: '#64748b', fontStyle: 'italic', marginLeft: '3px' }}>
-              • Custom Inputs
+            <span style={{ fontSize: '10.5px', color: '#687366', fontStyle: 'italic', marginLeft: '3px' }}>
+              &bull; Custom Inputs
             </span>
           )}
         </div>
@@ -149,13 +146,13 @@ function WhatIfView({
         {/* Integration Banner from Demand Forecast */}
         {forecastBanner && (
           <div style={{
-            background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
-            border: '1px solid #93c5fd',
-            borderRadius: '6px',
+            background: '#eaf3f5',
+            border: '1.5px solid #bdd6dd',
+            borderRadius: '10px',
             padding: '8px 11px',
             marginBottom: '10px',
             fontSize: '11.5px',
-            color: '#1e40af',
+            color: '#2e5461',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -164,17 +161,17 @@ function WhatIfView({
             flexShrink: 0
           }}>
             <div>
-              <span style={{ fontWeight: 700, color: '#1d4ed8' }}>⚡ Loaded from Demand Forecast:</span>{' '}
+              <span style={{ fontWeight: 700, color: '#2b5563' }}>Loaded from Demand Forecast:</span>{' '}
               Applied <strong>{forecastBanner.trendPct >= 0 ? `+${forecastBanner.trendPct}%` : `${forecastBanner.trendPct}%`}</strong> demand surge to{' '}
-              <strong>{forecastBanner.productName || forecastBanner.sku}</strong>. Review your supplier parameters below, then click &ldquo;Compare Sourcing Strategies&rdquo;.
+              <strong>{forecastBanner.productName || forecastBanner.sku}</strong>. Review supplier parameters below and click Compare Sourcing Strategies.
             </div>
             {onDismissBanner && (
-              <button 
-                onClick={onDismissBanner} 
-                style={{ background: 'none', border: 'none', color: '#2563eb', cursor: 'pointer', fontSize: '14px', padding: '0 4px', fontWeight: 'bold' }}
+              <button
+                onClick={onDismissBanner}
+                style={{ background: 'none', border: 'none', color: '#4a7c8c', cursor: 'pointer', fontSize: '14px', padding: '0 4px', fontWeight: 'bold' }}
                 title="Dismiss"
               >
-                ✕
+                ×
               </button>
             )}
           </div>
@@ -194,39 +191,46 @@ function WhatIfView({
               Demand Surge / Drop (%)
             </label>
             <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-              <input 
-                type="number" 
-                step="1" 
-                min="-99" 
-                max="500" 
-                className="form-input" 
-                name="demand_modifier_pct" 
-                value={params.demand_modifier_pct} 
-                onChange={onFieldChange} 
-                placeholder="0" 
+              <input
+                type="number"
+                step="1"
+                min="-99"
+                max="500"
+                className="form-input"
+                name="demand_modifier_pct"
+                value={params.demand_modifier_pct}
+                onChange={onFieldChange}
+                placeholder="0"
                 style={{ padding: '6px 24px 6px 8px', fontSize: '12px', width: '100%' }}
               />
-              <span style={{ position: 'absolute', right: '9px', fontSize: '11.5px', color: '#94a3b8', pointerEvents: 'none' }}>
+              <span style={{ position: 'absolute', right: '9px', fontSize: '11.5px', color: '#8b9487', pointerEvents: 'none' }}>
                 %
               </span>
             </div>
           </div>
         </div>
 
-        {/* Hybrid Risk Preference: 3 Preset Buttons + Number Option (0 - 1) */}
+        {/* Hybrid Risk Preference */}
         <div style={{ marginBottom: '12px', flexShrink: 0 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px' }}>
             <label className="form-label" style={{ margin: 0, fontWeight: 600, fontSize: '11.5px' }}>
               Risk Preference (0 – 1)
             </label>
-            <span style={{ fontSize: '10.5px', color: params.risk_aversion <= 0.3 ? '#2563eb' : params.risk_aversion >= 0.7 ? '#15803d' : '#b45309', fontWeight: 600 }}>
-              {params.risk_aversion <= 0.3 ? '💰 Cost Saver' : params.risk_aversion >= 0.7 ? '🛡️ Safe Buffer' : '⚖️ Balanced'}
+            <span style={{
+              fontSize: '10.5px',
+              color: params.risk_aversion <= 0.3 ? '#4a7c8c' : params.risk_aversion >= 0.7 ? '#275d39' : '#855814',
+              fontWeight: 700,
+              background: params.risk_aversion <= 0.3 ? '#eaf3f5' : params.risk_aversion >= 0.7 ? '#e2f3e6' : '#fef4d8',
+              padding: '1px 8px',
+              borderRadius: '999px',
+              border: `1px solid ${params.risk_aversion <= 0.3 ? '#bdd6dd' : params.risk_aversion >= 0.7 ? '#a9d9b7' : '#f1d08a'}`
+            }}>
+              {params.risk_aversion <= 0.3 ? 'Cost Saver' : params.risk_aversion >= 0.7 ? 'Safe Buffer' : 'Balanced'}
             </span>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            {/* 3 Quick Choice Preset Pills */}
-            <div style={{ display: 'flex', gap: '4px', flex: 1 }}>
+            <div style={{ display: 'flex', gap: '5px', flex: 1 }}>
               <button
                 type="button"
                 onClick={() => {
@@ -237,12 +241,12 @@ function WhatIfView({
                   flex: 1,
                   fontSize: '11px',
                   padding: '5px 4px',
-                  borderRadius: '5px',
-                  border: '1px solid',
-                  borderColor: params.risk_aversion <= 0.3 ? '#3b82f6' : '#cbd5e1',
-                  background: params.risk_aversion <= 0.3 ? '#eff6ff' : '#ffffff',
-                  color: params.risk_aversion <= 0.3 ? '#1d4ed8' : '#475569',
-                  fontWeight: params.risk_aversion <= 0.3 ? 700 : 500,
+                  borderRadius: '999px',
+                  border: '1.5px solid',
+                  borderColor: params.risk_aversion <= 0.3 ? '#4b7f52' : '#d9cfbe',
+                  background: params.risk_aversion <= 0.3 ? '#e8f1e6' : '#fffefb',
+                  color: params.risk_aversion <= 0.3 ? '#275d39' : '#586357',
+                  fontWeight: params.risk_aversion <= 0.3 ? 700 : 600,
                   cursor: 'pointer',
                   transition: 'all 0.15s'
                 }}
@@ -260,12 +264,12 @@ function WhatIfView({
                   flex: 1,
                   fontSize: '11px',
                   padding: '5px 4px',
-                  borderRadius: '5px',
-                  border: '1px solid',
-                  borderColor: params.risk_aversion > 0.3 && params.risk_aversion < 0.7 ? '#3b82f6' : '#cbd5e1',
-                  background: params.risk_aversion > 0.3 && params.risk_aversion < 0.7 ? '#eff6ff' : '#ffffff',
-                  color: params.risk_aversion > 0.3 && params.risk_aversion < 0.7 ? '#1d4ed8' : '#475569',
-                  fontWeight: params.risk_aversion > 0.3 && params.risk_aversion < 0.7 ? 700 : 500,
+                  borderRadius: '999px',
+                  border: '1.5px solid',
+                  borderColor: params.risk_aversion > 0.3 && params.risk_aversion < 0.7 ? '#4b7f52' : '#d9cfbe',
+                  background: params.risk_aversion > 0.3 && params.risk_aversion < 0.7 ? '#e8f1e6' : '#fffefb',
+                  color: params.risk_aversion > 0.3 && params.risk_aversion < 0.7 ? '#275d39' : '#586357',
+                  fontWeight: params.risk_aversion > 0.3 && params.risk_aversion < 0.7 ? 700 : 600,
                   cursor: 'pointer',
                   transition: 'all 0.15s'
                 }}
@@ -283,12 +287,12 @@ function WhatIfView({
                   flex: 1,
                   fontSize: '11px',
                   padding: '5px 4px',
-                  borderRadius: '5px',
-                  border: '1px solid',
-                  borderColor: params.risk_aversion >= 0.7 ? '#3b82f6' : '#cbd5e1',
-                  background: params.risk_aversion >= 0.7 ? '#eff6ff' : '#ffffff',
-                  color: params.risk_aversion >= 0.7 ? '#1d4ed8' : '#475569',
-                  fontWeight: params.risk_aversion >= 0.7 ? 700 : 500,
+                  borderRadius: '999px',
+                  border: '1.5px solid',
+                  borderColor: params.risk_aversion >= 0.7 ? '#4b7f52' : '#d9cfbe',
+                  background: params.risk_aversion >= 0.7 ? '#e8f1e6' : '#fffefb',
+                  color: params.risk_aversion >= 0.7 ? '#275d39' : '#586357',
+                  fontWeight: params.risk_aversion >= 0.7 ? 700 : 600,
                   cursor: 'pointer',
                   transition: 'all 0.15s'
                 }}
@@ -298,18 +302,17 @@ function WhatIfView({
               </button>
             </div>
 
-            {/* Direct Number Input (0 - 1) */}
             <div style={{ display: 'flex', alignItems: 'center' }}>
-              <input 
-                type="number" 
-                step="0.05" 
-                min="0" 
-                max="1" 
-                className="form-input" 
-                name="risk_aversion" 
-                value={params.risk_aversion} 
-                onChange={onFieldChange} 
-                style={{ width: '68px', padding: '5px 6px', fontSize: '12px', textAlign: 'center', fontWeight: 600 }}
+              <input
+                type="number"
+                step="0.05"
+                min="0"
+                max="1"
+                className="form-input"
+                name="risk_aversion"
+                value={params.risk_aversion}
+                onChange={onFieldChange}
+                style={{ width: '68px', padding: '5px 6px', fontSize: '12px', textAlign: 'center', fontWeight: 700 }}
                 title="Custom risk aversion value between 0.0 and 1.0"
                 onKeyDown={(e) => { if (e.key === '-' || e.key === 'e') e.preventDefault(); }}
               />
@@ -317,51 +320,51 @@ function WhatIfView({
           </div>
         </div>
 
-        {/* Side-by-Side Supplier Grid (Spacious, Eliminates Vertical Box Stacking) */}
+        {/* Side-by-Side Supplier Grid */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '12px', flexShrink: 0 }}>
-          {/* Supplier 1: Primary Overseas / Bulk */}
-          <div style={{ padding: '9px 11px', background: '#f8fafc', borderRadius: '7px', border: '1px solid #e2e8f0' }}>
+          {/* Supplier 1: Primary */}
+          <div style={{ padding: '9px 11px', background: '#f6faf5', borderRadius: '12px', border: '1.5px solid #c5d9c3' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '7px' }}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#2563eb' }}></span>
-              <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a' }}>Supplier 1 (Primary)</span>
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#4b7f52' }}></span>
+              <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#2d352c' }}>Supplier 1 (Primary)</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               <div>
-                <span style={{ fontSize: '10.5px', color: '#64748b', display: 'block', marginBottom: '2px' }}>Unit Purchase Cost</span>
+                <span style={{ fontSize: '10.5px', color: '#687366', display: 'block', marginBottom: '2px' }}>Unit Purchase Cost</span>
                 <div style={{ position: 'relative' }}>
-                  <span style={{ position: 'absolute', left: '7px', top: '5px', fontSize: '11px', color: '#94a3b8' }}>$</span>
-                  <input type="number" min="0" className="form-input" name="regular_unit_cost" value={params.regular_unit_cost} onChange={onFieldChange} style={{ padding: '4px 6px 4px 17px', fontSize: '12px' }} />
+                  <span style={{ position: 'absolute', left: '8px', top: '5px', fontSize: '11px', color: '#8b9487' }}>$</span>
+                  <input type="number" min="0" className="form-input" name="regular_unit_cost" value={params.regular_unit_cost} onChange={onFieldChange} style={{ padding: '4px 6px 4px 18px', fontSize: '12px', width: '100%' }} />
                 </div>
               </div>
               <div>
-                <span style={{ fontSize: '10.5px', color: '#64748b', display: 'block', marginBottom: '2px' }}>Lead Time</span>
+                <span style={{ fontSize: '10.5px', color: '#687366', display: 'block', marginBottom: '2px' }}>Lead Time</span>
                 <div style={{ position: 'relative' }}>
-                  <input type="number" min="0" className="form-input" name="regular_lead_time_mean" value={params.regular_lead_time_mean} onChange={onFieldChange} style={{ padding: '4px 28px 4px 7px', fontSize: '12px' }} />
-                  <span style={{ position: 'absolute', right: '7px', top: '5px', fontSize: '10.5px', color: '#94a3b8' }}>days</span>
+                  <input type="number" min="0" className="form-input" name="regular_lead_time_mean" value={params.regular_lead_time_mean} onChange={onFieldChange} style={{ padding: '4px 30px 4px 8px', fontSize: '12px', width: '100%' }} />
+                  <span style={{ position: 'absolute', right: '8px', top: '5px', fontSize: '10.5px', color: '#8b9487' }}>days</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Supplier 2: Fast Local / Backup */}
-          <div style={{ padding: '9px 11px', background: '#f8fafc', borderRadius: '7px', border: '1px solid #e2e8f0' }}>
+          {/* Supplier 2: Express */}
+          <div style={{ padding: '9px 11px', background: '#fffaf0', borderRadius: '12px', border: '1.5px solid #f1d08a' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '7px' }}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#f59e0b' }}></span>
-              <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a' }}>Supplier 2 (Express)</span>
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#d99b26' }}></span>
+              <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#2d352c' }}>Supplier 2 (Express)</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               <div>
-                <span style={{ fontSize: '10.5px', color: '#64748b', display: 'block', marginBottom: '2px' }}>Unit Purchase Cost</span>
+                <span style={{ fontSize: '10.5px', color: '#687366', display: 'block', marginBottom: '2px' }}>Unit Purchase Cost</span>
                 <div style={{ position: 'relative' }}>
-                  <span style={{ position: 'absolute', left: '7px', top: '5px', fontSize: '11px', color: '#94a3b8' }}>$</span>
-                  <input type="number" min="0" className="form-input" name="emergency_unit_cost" value={params.emergency_unit_cost} onChange={onFieldChange} style={{ padding: '4px 6px 4px 17px', fontSize: '12px' }} />
+                  <span style={{ position: 'absolute', left: '8px', top: '5px', fontSize: '11px', color: '#8b9487' }}>$</span>
+                  <input type="number" min="0" className="form-input" name="emergency_unit_cost" value={params.emergency_unit_cost} onChange={onFieldChange} style={{ padding: '4px 6px 4px 18px', fontSize: '12px', width: '100%' }} />
                 </div>
               </div>
               <div>
-                <span style={{ fontSize: '10.5px', color: '#64748b', display: 'block', marginBottom: '2px' }}>Lead Time</span>
+                <span style={{ fontSize: '10.5px', color: '#687366', display: 'block', marginBottom: '2px' }}>Lead Time</span>
                 <div style={{ position: 'relative' }}>
-                  <input type="number" min="0" className="form-input" name="emergency_lead_time_mean" value={params.emergency_lead_time_mean} onChange={onFieldChange} style={{ padding: '4px 28px 4px 7px', fontSize: '12px' }} />
-                  <span style={{ position: 'absolute', right: '7px', top: '5px', fontSize: '10.5px', color: '#94a3b8' }}>days</span>
+                  <input type="number" min="0" className="form-input" name="emergency_lead_time_mean" value={params.emergency_lead_time_mean} onChange={onFieldChange} style={{ padding: '4px 30px 4px 8px', fontSize: '12px', width: '100%' }} />
+                  <span style={{ position: 'absolute', right: '8px', top: '5px', fontSize: '10.5px', color: '#8b9487' }}>days</span>
                 </div>
               </div>
             </div>
@@ -370,33 +373,23 @@ function WhatIfView({
 
         {/* Action Button */}
         <div style={{ marginTop: 'auto', paddingTop: '4px', flexShrink: 0 }}>
-          <button 
-            className="btn-primary" 
-            onClick={runSimulation} 
-            disabled={loading} 
-            style={{ 
-              width: '100%', 
-              padding: '8px 12px', 
-              backgroundColor: '#2563eb',
-              fontWeight: 600,
-              fontSize: '12.5px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '6px',
-              cursor: loading ? 'not-allowed' : 'pointer'
-            }}
+          <button
+            className="btn-primary"
+            onClick={runSimulation}
+            disabled={loading}
+            style={{ width: '100%', padding: '8.5px 12px', fontSize: '12.5px' }}
           >
-            <span>{loading ? 'Simulating Strategy Outcomes...' : '⚡ Compare Sourcing Strategies'}</span>
+            <FlaskIcon />
+            <span>{loading ? 'Simulating Strategy Outcomes...' : 'Compare Sourcing Strategies'}</span>
           </button>
-          {error && <p style={{ color: '#ef4444', fontSize: '11.5px', marginTop: '5px', margin: '5px 0 0 0' }}>Error: {error}</p>}
+          {error && <p style={{ color: '#963b2e', fontSize: '11.5px', margin: '5px 0 0 0' }}>Error: {error}</p>}
         </div>
       </div>
 
       {/* Right Column: Compare Sourcing Strategies Table Card */}
       <div className="dashboard-card" style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', padding: '14px 18px' }}>
         <div style={{ marginBottom: '8px', flexShrink: 0 }}>
-          <h3 className="card-title" style={{ margin: 0, fontSize: '15px' }}>
+          <h3 className="card-title" style={{ margin: 0, fontSize: '15.5px' }}>
             Sourcing Strategy Comparison
           </h3>
           <p className="card-subtitle" style={{ margin: '2px 0 0 0', fontSize: '11.5px' }}>
@@ -405,73 +398,77 @@ function WhatIfView({
         </div>
 
         {!results && (
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', color: '#94a3b8', fontSize: '13px', textAlign: 'center', padding: '20px' }}>
-            <div style={{ fontSize: '28px', marginBottom: '8px' }}>⚖️</div>
-            <strong>Ready to Compare Sourcing Options</strong>
-            <p style={{ margin: '4px 0 0 0', fontSize: '12px', color: '#64748b', maxWidth: '320px' }}>
-              Select a quick preset on the left or customize lead times, then click &ldquo;Compare Sourcing Strategies&rdquo;.
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', color: '#687366', fontSize: '13px', textAlign: 'center', padding: '20px' }}>
+            <div style={{ width: '48px', height: '48px', borderRadius: '16px', backgroundColor: '#e8f1e6', color: '#4b7f52', border: '1.5px solid #c5d9c3', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '10px' }}>
+              <FlaskIcon />
+            </div>
+            <strong style={{ fontFamily: 'var(--font-display)', fontSize: '14.5px', color: '#2d352c' }}>Ready to Compare Sourcing Options</strong>
+            <p style={{ margin: '4px 0 0 0', fontSize: '12px', color: '#687366', maxWidth: '320px', lineHeight: 1.5 }}>
+              Select a quick preset on the left or customize lead times, then click <strong>Compare Sourcing Strategies</strong>.
             </p>
           </div>
         )}
 
         {results && results.all_plans && (
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
-            {/* Executive Recommendation Banner / Advisory Alert */}
+            {/* Recommendation Banner / Advisory Alert */}
             {results.best_plan && (
               results.is_target_met === false ? (
                 <div style={{
                   padding: '8px 12px',
-                  background: 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)',
-                  border: '1px solid #fde68a',
-                  borderRadius: '6px',
+                  background: '#fef4d8',
+                  border: '1.5px solid #f1d08a',
+                  borderRadius: '11px',
                   marginBottom: '8px',
                   fontSize: '11px',
                   lineHeight: 1.4,
-                  color: '#92400e',
+                  color: '#855814',
                   flexShrink: 0
                 }}>
                   <div style={{ fontWeight: 700, fontSize: '12px', marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                    <span>⚠️ Service Target Infeasible Under Extreme Disruption:</span>
+                    <AlertTriangleIcon size={14} />
+                    <span>Service Target Infeasible Under Extreme Disruption:</span>
                     <span>Best Mitigation: {Math.round(results.best_plan.primary_ratio * 100)}% Regular / {Math.round((1 - results.best_plan.primary_ratio) * 100)}% Fast Backup</span>
                   </div>
                   <div>
-                    With a {params.regular_lead_time_mean}-day primary lead time and {params.demand_modifier_pct > 0 ? `+${params.demand_modifier_pct}%` : ''} demand surge, no allocation reaches the {results.target_service_level_pct || 95}% target. 
-                    The best dual-sourcing mitigation recovers customer fill rate to <strong>{(results.best_plan.expected_fill_rate * 100).toFixed(1)}%</strong>, whereas pure regular supplier collapses to <strong>{(results.all_plans.find(p => p.primary_ratio === 1.0)?.expected_fill_rate * 100).toFixed(1)}%</strong>. Consider raising inventory reorder points to bridge this severe supply gap.
+                    With a {params.regular_lead_time_mean}-day primary lead time and {params.demand_modifier_pct > 0 ? `+${params.demand_modifier_pct}%` : ''} demand surge, no allocation reaches the {results.target_service_level_pct || 95}% target.
+                    The best dual-sourcing mitigation recovers customer fill rate to <strong>{(results.best_plan.expected_fill_rate * 100).toFixed(1)}%</strong>, whereas pure regular supplier collapses to <strong>{(results.all_plans.find(p => p.primary_ratio === 1.0)?.expected_fill_rate * 100).toFixed(1)}%</strong>. Consider raising inventory reorder points to bridge this supply gap.
                   </div>
                 </div>
               ) : (
                 <div style={{
                   padding: '8px 12px',
-                  background: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)',
-                  border: '1px solid #86efac',
-                  borderRadius: '6px',
+                  background: '#eef6ef',
+                  border: '1.5px solid #a9d9b7',
+                  borderRadius: '11px',
                   marginBottom: '8px',
                   fontSize: '11px',
                   lineHeight: 1.4,
-                  color: '#166534',
+                  color: '#275d39',
                   flexShrink: 0
                 }}>
                   <div style={{ fontWeight: 700, fontSize: '12.5px', marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                    <span>🏆 Optimal Decision:</span>
+                    <CheckCircleIcon size={14} />
+                    <span>Optimal Decision:</span>
                     <span>{Math.round(results.best_plan.primary_ratio * 100)}% Regular / {Math.round((1 - results.best_plan.primary_ratio) * 100)}% Fast Backup</span>
                   </div>
                   <div>
-                    Protects customer service at <strong>{(results.best_plan.expected_fill_rate * 100).toFixed(1)}% fill rate</strong> with total expected cost of <strong>${results.best_plan.expected_cost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>, effectively cushioning disruptions while minimizing excess holding costs.
+                    Protects customer service at <strong>{(results.best_plan.expected_fill_rate * 100).toFixed(1)}% fill rate</strong> with total expected cost of <strong>${results.best_plan.expected_cost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>, cushioning disruptions while minimizing excess holding costs.
                   </div>
                 </div>
               )
             )}
 
             {/* Sourcing Strategy Comparison Table */}
-            <div style={{ flex: 1, overflowY: 'auto', border: '1px solid #e2e8f0', borderRadius: '6px' }}>
+            <div style={{ flex: 1, overflowY: 'auto', border: '1.5px solid #e7dfd1', borderRadius: '10px' }}>
               <table className="modern-table" style={{ margin: 0, fontSize: '11px' }}>
-                <thead style={{ position: 'sticky', top: 0, zIndex: 5, backgroundColor: '#f8fafc' }}>
+                <thead style={{ position: 'sticky', top: 0, zIndex: 5, backgroundColor: '#f7f3ea' }}>
                   <tr>
-                    <th style={{ padding: '6px 8px' }}>Supplier Split</th>
-                    <th style={{ padding: '6px 8px' }}>Expected Total Cost</th>
-                    <th style={{ padding: '6px 8px' }}>Service Level (Fill Rate)</th>
-                    <th style={{ padding: '6px 8px' }} title="Worst-case 5% tail risk scenario">Worst 5% Risk (CVaR)</th>
-                    <th style={{ padding: '6px 8px' }}>Verdict</th>
+                    <th style={{ padding: '7px 8px' }}>Supplier Split</th>
+                    <th style={{ padding: '7px 8px' }}>Expected Total Cost</th>
+                    <th style={{ padding: '7px 8px' }}>Service Level (Fill Rate)</th>
+                    <th style={{ padding: '7px 8px' }} title="Worst-case 5% tail risk scenario">Worst 5% Risk (CVaR)</th>
+                    <th style={{ padding: '7px 8px' }}>Verdict</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -479,65 +476,65 @@ function WhatIfView({
                     .filter(p => p.primary_ratio === 1.0 || p.primary_ratio === 0.0 || p.primary_ratio === 0.5 || p.primary_ratio === results.best_plan.primary_ratio)
                     .map((plan, idx) => {
                       const isBest = plan.primary_ratio === results.best_plan.primary_ratio;
-                      const name = plan.primary_ratio === 1.0 
-                        ? '100% Regular (Single Source)' 
-                        : plan.primary_ratio === 0.0 
-                        ? '100% Fast Backup (Premium)' 
-                        : plan.primary_ratio === 0.5 
-                        ? 'Balanced Split (50% / 50%)' 
+                      const name = plan.primary_ratio === 1.0
+                        ? '100% Regular (Single Source)'
+                        : plan.primary_ratio === 0.0
+                        ? '100% Fast Backup (Premium)'
+                        : plan.primary_ratio === 0.5
+                        ? 'Balanced Split (50% / 50%)'
                         : `Risk-Aware Split (${Math.round(plan.primary_ratio * 100)}% / ${Math.round((1 - plan.primary_ratio) * 100)}%)`;
-                      
+
                       const isFailingService = plan.expected_fill_rate < 0.95;
 
                       return (
-                        <tr 
-                          key={idx} 
-                          style={{ 
-                            backgroundColor: isBest ? '#eff6ff' : 'transparent', 
+                        <tr
+                          key={idx}
+                          style={{
+                            backgroundColor: isBest ? '#f2f7f2' : 'transparent',
                             fontWeight: isBest ? 600 : 'normal',
-                            borderLeft: isBest ? '3px solid #2563eb' : '3px solid transparent'
+                            borderLeft: isBest ? '3.5px solid #4b7f52' : '3.5px solid transparent'
                           }}
                         >
-                          <td style={{ padding: '6px 8px', color: isBest ? '#1d4ed8' : '#0f172a' }}>
+                          <td style={{ padding: '7px 8px', color: isBest ? '#275d39' : '#2d352c' }}>
                             <strong>{name}</strong>
                           </td>
-                          <td style={{ padding: '6px 8px' }}>
+                          <td style={{ padding: '7px 8px' }}>
                             ${plan.expected_cost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                           </td>
-                          <td style={{ padding: '6px 8px', color: isFailingService ? '#ef4444' : '#10b981', fontWeight: 600 }}>
+                          <td style={{ padding: '7px 8px', color: isFailingService ? '#b44c3d' : '#275d39', fontWeight: 600 }}>
                             {(plan.expected_fill_rate * 100).toFixed(1)}%
                             {isFailingService && (
-                              <span style={{ display: 'block', fontSize: '9.5px', color: '#ef4444', fontWeight: 500 }}>
-                                ⚠️ Below 95% Target
+                              <span style={{ display: 'block', fontSize: '9.5px', color: '#b44c3d', fontWeight: 500 }}>
+                                Below 95% Target
                               </span>
                             )}
                           </td>
-                          <td style={{ padding: '6px 8px', color: '#475569' }}>
+                          <td style={{ padding: '7px 8px', color: '#586357' }}>
                             ${plan.cvar.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                           </td>
-                          <td style={{ padding: '6px 8px' }}>
+                          <td style={{ padding: '7px 8px' }}>
                             {isBest ? (
-                              <span 
-                                className="badge-pill" 
-                                style={{ 
+                              <span
+                                className="badge-pill"
+                                style={{
                                   fontSize: '10.5px',
-                                  backgroundColor: results.is_target_met === false ? '#fef3c7' : '#dcfce7',
-                                  color: results.is_target_met === false ? '#92400e' : '#166534',
-                                  border: `1px solid ${results.is_target_met === false ? '#fde68a' : '#86efac'}`
+                                  backgroundColor: results.is_target_met === false ? '#fef4d8' : '#e2f3e6',
+                                  color: results.is_target_met === false ? '#855814' : '#275d39',
+                                  border: `1px solid ${results.is_target_met === false ? '#f1d08a' : '#a9d9b7'}`
                                 }}
                               >
-                                {results.is_target_met === false ? '⭐ Best Mitigation' : '⭐ Recommended'}
+                                {results.is_target_met === false ? 'Best Mitigation' : 'Recommended'}
                               </span>
                             ) : plan.primary_ratio === 1.0 && isFailingService ? (
-                              <span style={{ color: '#b91c1c', fontSize: '10.5px', fontWeight: 600 }}>
+                              <span style={{ color: '#963b2e', fontSize: '10.5px', fontWeight: 600 }}>
                                 High Stockout Risk
                               </span>
                             ) : plan.primary_ratio === 0.0 ? (
-                              <span style={{ color: '#b45309', fontSize: '10.5px', fontWeight: 500 }}>
+                              <span style={{ color: '#855814', fontSize: '10.5px', fontWeight: 600 }}>
                                 High Procurement Cost
                               </span>
                             ) : (
-                              <span style={{ color: '#64748b', fontSize: '10.5px' }}>
+                              <span style={{ color: '#687366', fontSize: '10.5px' }}>
                                 Alternative
                               </span>
                             )}
@@ -549,8 +546,9 @@ function WhatIfView({
               </table>
             </div>
 
-            <div style={{ marginTop: '6px', fontSize: '10px', color: '#64748b', flexShrink: 0, paddingRight: '70px' }}>
-              💡 <em>Single-sourcing saves on purchase price during calm periods, but causes severe stockouts when delays occur. The recommended dual-sourcing split cushions disruptions with minimal cost increase.</em>
+            <div style={{ marginTop: '7px', fontSize: '10.5px', color: '#687366', flexShrink: 0, display: 'flex', alignItems: 'center', gap: '5px', paddingRight: '110px' }}>
+              <span style={{ color: '#4b7f52', flexShrink: 0 }}><LeafIcon size={12} /></span>
+              <em>Single-sourcing saves on purchase price during calm periods, but causes severe stockouts when delays occur. The recommended split cushions disruptions at minimal extra cost.</em>
             </div>
           </div>
         )}

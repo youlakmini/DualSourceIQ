@@ -1,23 +1,23 @@
 import React from 'react';
-import { 
-  DashboardIcon, 
-  BoxIcon, 
-  UsersIcon, 
-  TrendingIcon, 
-  FlaskIcon, 
-  FileTextIcon, 
+import {
+  DashboardIcon,
+  BoxIcon,
+  UsersIcon,
+  TrendingIcon,
+  FlaskIcon,
+  FileTextIcon,
   UserIcon,
   ShieldCheckIcon
 } from './Icons';
 
 function Sidebar({ activeTab, setActiveTab }) {
   const navItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: <DashboardIcon /> },
-    { id: 'inventory', label: 'Manage Inventory Data', icon: <BoxIcon /> },
-    { id: 'simulation', label: 'Manage Supplier Parameters', icon: <UsersIcon /> },
-    { id: 'forecast', label: 'View Demand Forecast', icon: <TrendingIcon /> },
-    { id: 'whatif', label: 'Run What-if Analysis', icon: <FlaskIcon /> },
-    { id: 'rsrf', label: 'Disruption Recovery', icon: <ShieldCheckIcon /> },
+    { id: 'dashboard', label: 'Overview', icon: <DashboardIcon /> },
+    { id: 'inventory', label: 'Inventory Data', icon: <BoxIcon /> },
+    { id: 'simulation', label: 'Supplier Parameters', icon: <UsersIcon /> },
+    { id: 'forecast', label: 'Demand Forecast', icon: <TrendingIcon /> },
+    { id: 'whatif', label: 'What-If Analysis', icon: <FlaskIcon /> },
+    { id: 'rsrf', label: 'Recovery Frontier', icon: <ShieldCheckIcon /> },
     { id: 'reports', label: 'Reports & Metrics', icon: <FileTextIcon /> },
   ];
 
@@ -37,12 +37,12 @@ function Sidebar({ activeTab, setActiveTab }) {
       </nav>
 
       <div className="sidebar-footer">
-        <div className="user-avatar-circle" style={{ width: '32px', height: '32px' }}>
+        <div className="user-avatar-circle" style={{ width: '30px', height: '30px' }}>
           <UserIcon />
         </div>
         <div className="sidebar-footer-info">
-          <span className="sidebar-footer-name">Inventory Manager</span>
-          <span className="sidebar-footer-role">Inventory Management</span>
+          <span className="sidebar-footer-name">Operations Desk</span>
+          <span className="sidebar-footer-role">M5 Inventory Workspace</span>
         </div>
       </div>
     </aside>

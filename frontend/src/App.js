@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import './App.css';
 import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
@@ -54,6 +54,7 @@ function App() {
   // Inventory State
   const [inventory, setInventory] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const [highlightedSku, setHighlightedSku] = useState(null);
   const [editingId, setEditingId] = useState(null);
   const [editFormData, setEditFormData] = useState({});
   const [showAddModal, setShowAddModal] = useState(false);
@@ -68,6 +69,100 @@ function App() {
     holding_cost: 0.10,
     backorder_cost: 5.00
   });
+
+  // Notification Bell Center State
+  const [eventNotifications, setEventNotifications] = useState([]);
+  const [readAlertIds, setReadAlertIds] = useState([]);
+
+  const pushNotification = useCallback(({
+    severity = 'info',
+    title,
+    message,
+    targetTab = 'inventory',
+    sku = null,
+    actionLabel = null
+  }) => {
+    const timeLabel = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const id = `evt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    setEventNotifications((prev) => [
+      { id, severity, title, message, targetTab, sku, actionLabel, timeLabel, source: 'event', read: false },
+      ...prev
+    ].slice(0, 20));
+  }, []);
+
+  const inventoryNotifications = useMemo(() => {
+    const alerts = [];
+    inventory.forEach((item) => {
+      if (item.on_hand_stock <= item.safety_stock) {
+        const id = `stock-risk-${item.sku}`;
+        alerts.push({
+          id,
+          severity: 'critical',
+          title: `At Risk: ${item.name}`,
+          message: `${item.on_hand_stock} units on hand (at or below safety stock of ${item.safety_stock}).`,
+          targetTab: 'inventory',
+          sku: item.sku,
+          actionLabel: 'Inspect in Inventory',
+          timeLabel: 'Live',
+          source: 'inventory',
+          read: readAlertIds.includes(id)
+        });
+      } else if (item.on_hand_stock <= item.reorder_point) {
+        const id = `stock-low-${item.sku}`;
+        alerts.push({
+          id,
+          severity: 'warning',
+          title: `Low Stock: ${item.name}`,
+          message: `${item.on_hand_stock} units left (reached reorder level of ${item.reorder_point}).`,
+          targetTab: 'simulation',
+          sku: item.sku,
+          actionLabel: 'Simulate Replenishment',
+          timeLabel: 'Live',
+          source: 'inventory',
+          read: readAlertIds.includes(id)
+        });
+      }
+    });
+    return alerts;
+  }, [inventory, readAlertIds]);
+
+  const allNotifications = useMemo(() => {
+    const rank = { critical: 0, warning: 1, info: 2 };
+    const sortedLive = [...inventoryNotifications].sort((a, b) => rank[a.severity] - rank[b.severity]);
+    return [...sortedLive, ...eventNotifications];
+  }, [inventoryNotifications, eventNotifications]);
+
+  const handleNotificationClick = (notif) => {
+    if (notif.source === 'inventory') {
+      setReadAlertIds((prev) => (prev.includes(notif.id) ? prev : [...prev, notif.id]));
+    } else {
+      setEventNotifications((prev) =>
+        prev.map((n) => (n.id === notif.id ? { ...n, read: true } : n))
+      );
+    }
+
+    if (notif.targetTab === 'inventory' && notif.sku) {
+      setSearchQuery("");
+      setHighlightedSku(notif.sku);
+    } else if (notif.targetTab === 'simulation' && notif.sku) {
+      setSimParams((p) => ({ ...p, sku: notif.sku }));
+    } else if (notif.targetTab === 'whatif' && notif.sku) {
+      setWhatIfParams((p) => ({ ...p, sku: notif.sku }));
+    }
+
+    if (notif.targetTab) {
+      setActiveTab(notif.targetTab);
+    }
+  };
+
+  const handleMarkAllRead = () => {
+    setReadAlertIds(inventoryNotifications.map((n) => n.id));
+    setEventNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+  };
+
+  const handleClearUpdates = () => {
+    setEventNotifications([]);
+  };
 
   // Fetch Inventory on load
   useEffect(() => {
@@ -129,6 +224,42 @@ function App() {
       }
       const data = await response.json();
       setSimResults(data);
+
+      const best = data.best_plan;
+      if (best) {
+        const regPct = Math.round(best.primary_ratio * 100);
+        const emgPct = Math.round((1 - best.primary_ratio) * 100);
+        const fillPct = (best.expected_fill_rate * 100).toFixed(1);
+        const skuName = inventory.find((i) => i.sku === simParams.sku)?.name || simParams.sku;
+        if (data.is_target_met === false) {
+          pushNotification({
+            severity: 'warning',
+            title: `Service Target Unmet: ${skuName}`,
+            message: `Best achievable split (${regPct}/${emgPct}) reaches ${fillPct}% fill rate under current delays.`,
+            targetTab: 'simulation',
+            sku: simParams.sku,
+            actionLabel: 'Review Simulation'
+          });
+        } else if (best.stockout_prob > 0.05) {
+          pushNotification({
+            severity: 'warning',
+            title: `Elevated Stockout Risk: ${skuName}`,
+            message: `${(best.stockout_prob * 100).toFixed(1)}% stockout probability with ${regPct}/${emgPct} split.`,
+            targetTab: 'simulation',
+            sku: simParams.sku,
+            actionLabel: 'Review Simulation'
+          });
+        } else {
+          pushNotification({
+            severity: 'info',
+            title: `Simulation Complete: ${skuName}`,
+            message: `Recommended split: ${regPct}% Regular / ${emgPct}% Express (${fillPct}% fill rate).`,
+            targetTab: 'simulation',
+            sku: simParams.sku,
+            actionLabel: 'View Results'
+          });
+        }
+      }
     } catch (err) {
       setSimError(err.message);
     } finally {
@@ -184,6 +315,33 @@ function App() {
       }
       const data = await response.json();
       setWhatIfResults(data);
+
+      const best = data.best_plan;
+      if (best) {
+        const regPct = Math.round(best.primary_ratio * 100);
+        const emgPct = Math.round((1 - best.primary_ratio) * 100);
+        const fillPct = (best.expected_fill_rate * 100).toFixed(1);
+        const skuName = inventory.find((i) => i.sku === whatIfParams.sku)?.name || whatIfParams.sku;
+        if (data.is_target_met === false) {
+          pushNotification({
+            severity: 'warning',
+            title: `What-If Target Missed: ${skuName}`,
+            message: `Stress scenario reaches ${fillPct}% fill rate with ${regPct}/${emgPct} mitigation split.`,
+            targetTab: 'whatif',
+            sku: whatIfParams.sku,
+            actionLabel: 'Inspect What-If'
+          });
+        } else {
+          pushNotification({
+            severity: 'info',
+            title: `What-If Complete: ${skuName}`,
+            message: `Optimal stress split: ${regPct}% Regular / ${emgPct}% Express (${fillPct}% fill rate).`,
+            targetTab: 'whatif',
+            sku: whatIfParams.sku,
+            actionLabel: 'View Comparison'
+          });
+        }
+      }
     } catch (err) {
       setWhatIfError(err.message);
     } finally {
@@ -235,8 +393,17 @@ function App() {
         body: JSON.stringify(editFormData),
       });
       if (response.ok) {
+        const savedName = editFormData.name || editFormData.sku;
         setEditingId(null);
         fetchInventory();
+        pushNotification({
+          severity: 'info',
+          title: 'Inventory Updated',
+          message: `Saved updated stock and threshold settings for ${savedName}.`,
+          targetTab: 'inventory',
+          sku: editFormData.sku,
+          actionLabel: 'View Inventory'
+        });
       } else { 
         alert("Failed to save item."); 
       }
@@ -251,9 +418,16 @@ function App() {
 
   const handleDeleteClick = async (id) => {
     if (window.confirm("Are you sure you want to delete this item?")) {
+      const deletedItem = inventory.find((i) => i.id === id);
       try {
         await fetch(`http://localhost:8000/api/inventory/${id}`, { method: 'DELETE' });
         fetchInventory();
+        pushNotification({
+          severity: 'info',
+          title: 'Inventory Item Removed',
+          message: `${deletedItem ? deletedItem.name : 'Selected item'} was removed from inventory.`,
+          targetTab: 'inventory'
+        });
       } catch (err) { 
         alert("Error deleting item."); 
       }
@@ -292,8 +466,18 @@ function App() {
         body: JSON.stringify(addFormData),
       });
       if (response.ok) {
+        const addedName = addFormData.name;
+        const addedSku = addFormData.sku;
         setShowAddModal(false);
         fetchInventory();
+        pushNotification({
+          severity: 'info',
+          title: 'New SKU Added',
+          message: `${addedName} (${addedSku}) added with ${addFormData.on_hand_stock} units on hand.`,
+          targetTab: 'inventory',
+          sku: addedSku,
+          actionLabel: 'Inspect in Inventory'
+        });
       } else { 
         const errorData = await response.json();
         alert(`Error: ${errorData.detail || "Failed to add item."}`); 
@@ -311,7 +495,12 @@ function App() {
   return (
     <div className="app-container">
       {/* Top Header Bar */}
-      <Navbar />
+      <Navbar
+        notifications={allNotifications}
+        onNotificationClick={handleNotificationClick}
+        onMarkAllRead={handleMarkAllRead}
+        onClearUpdates={handleClearUpdates}
+      />
 
       {/* Main App Body */}
       <div className="app-body">
@@ -355,6 +544,8 @@ function App() {
               filteredInventory={filteredInventory}
               searchQuery={searchQuery}
               setSearchQuery={setSearchQuery}
+              highlightedSku={highlightedSku}
+              setHighlightedSku={setHighlightedSku}
               showAddModal={showAddModal}
               setShowAddModal={setShowAddModal}
               addFormData={addFormData}
@@ -397,11 +588,11 @@ function App() {
           )}
 
           {activeTab === 'rsrf' && (
-            <RecoveryFrontierView inventory={inventory} />
+            <RecoveryFrontierView inventory={inventory} onNotify={pushNotification} />
           )}
 
           {activeTab === 'forecast' && (
-            <ForecastView onTestInWhatIf={handleTestInWhatIf} />
+            <ForecastView onTestInWhatIf={handleTestInWhatIf} onNotify={pushNotification} />
           )}
 
           {activeTab === 'reports' && (

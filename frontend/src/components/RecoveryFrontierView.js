@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { RefreshIcon, CheckCircleIcon, AlertTriangleIcon, LeafIcon, ShieldCheckIcon } from './Icons';
 
-function RecoveryFrontierView({ inventory }) {
+function RecoveryFrontierView({ inventory, onNotify }) {
   const [selectedSku, setSelectedSku] = useState('');
   const [minServiceLevel, setMinServiceLevel] = useState(0.95);
   const [activeSeverity, setActiveSeverity] = useState('severe'); // 'normal' | 'moderate' | 'severe'
@@ -47,6 +47,42 @@ function RecoveryFrontierView({ inventory }) {
 
       const data = await response.json();
       setFrontierData(data);
+
+      if (onNotify && data.scenarios) {
+        const productName = data.product_info?.name || skuToFetch;
+        const severeSummary = data.scenarios.severe?.recovery_summary;
+        const moderateSummary = data.scenarios.moderate?.recovery_summary;
+        if (severeSummary?.status === 'INFEASIBLE') {
+          onNotify({
+            severity: 'critical',
+            title: `Recovery Infeasible: ${productName}`,
+            message: `Severe +7d delays cannot meet ${Math.round(minServiceLevel * 100)}% service target (max ${severeSummary.restored_fill_rate_pct}%).`,
+            targetTab: 'rsrf',
+            sku: skuToFetch,
+            actionLabel: 'Open Recovery Frontier'
+          });
+        } else if (severeSummary?.status === 'RECOVERED' || moderateSummary?.status === 'RECOVERED') {
+          const activeRec = severeSummary?.status === 'RECOVERED' ? severeSummary : moderateSummary;
+          const delta = activeRec.recovery_cost_premium ? `+$${activeRec.recovery_cost_premium.toLocaleString()}` : '$0.00';
+          onNotify({
+            severity: 'warning',
+            title: `Disruption Shift Needed: ${productName}`,
+            message: `Recommend ${activeRec.recovery_plan?.label} under delays (${delta} expediting spend).`,
+            targetTab: 'rsrf',
+            sku: skuToFetch,
+            actionLabel: 'Inspect Frontier'
+          });
+        } else {
+          onNotify({
+            severity: 'info',
+            title: `Recovery Frontier Ready: ${productName}`,
+            message: `Baseline allocation maintains ${Math.round(minServiceLevel * 100)}% service target across delay tiers.`,
+            targetTab: 'rsrf',
+            sku: skuToFetch,
+            actionLabel: 'View Frontier'
+          });
+        }
+      }
     } catch (err) {
       setError(err.message);
     } finally {

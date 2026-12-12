@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 function InventoryView({
   filteredInventory,
   searchQuery,
   setSearchQuery,
+  highlightedSku,
+  setHighlightedSku,
   showAddModal,
   setShowAddModal,
   addFormData,
@@ -17,6 +19,14 @@ function InventoryView({
   handleCancelClick,
   handleDeleteClick
 }) {
+  const rowRefs = useRef({});
+
+  useEffect(() => {
+    if (highlightedSku && rowRefs.current[highlightedSku]) {
+      rowRefs.current[highlightedSku].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [highlightedSku, filteredInventory]);
+
   return (
     <div className="dashboard-card" style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 120px)', minHeight: 0 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '10px', flexShrink: 0 }}>
@@ -25,14 +35,36 @@ function InventoryView({
           <span style={{ fontSize: '12px', color: '#687366' }}>Showing {filteredInventory.length} configured inventory items</span>
         </div>
         <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-          <input 
-            type="text" 
-            className="form-input"
-            placeholder="Search by SKU or Name..." 
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            style={{ width: '240px' }}
-          />
+          <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+            <input 
+              type="text" 
+              className="form-input"
+              placeholder="Search by SKU or Name..." 
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              style={{ width: '240px', paddingRight: searchQuery ? '28px' : '10px' }}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                title="Clear search"
+                style={{
+                  position: 'absolute',
+                  right: '7px',
+                  background: 'none',
+                  border: 'none',
+                  color: '#687366',
+                  fontSize: '15px',
+                  lineHeight: 1,
+                  cursor: 'pointer',
+                  padding: '2px 4px'
+                }}
+              >
+                &times;
+              </button>
+            )}
+          </div>
           <button className="btn-primary" onClick={() => setShowAddModal(true)}>
             <span>+ Add New Item</span>
           </button>
@@ -130,8 +162,15 @@ function InventoryView({
                 dotClass = "dot-low-stock";
               }
 
+              const isHighlighted = highlightedSku === item.sku;
+
               return (
-                <tr key={item.id}>
+                <tr
+                  key={item.id}
+                  ref={(el) => { rowRefs.current[item.sku] = el; }}
+                  onClick={() => { if (isHighlighted && setHighlightedSku) setHighlightedSku(null); }}
+                  style={isHighlighted ? { backgroundColor: '#fffaf0', borderLeft: '3.5px solid #d99b26' } : undefined}
+                >
                   {editingId === item.id ? (
                     <td colSpan="7" style={{ padding: '12px', backgroundColor: '#faf7ef' }}>
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '8px', marginBottom: '8px' }}>

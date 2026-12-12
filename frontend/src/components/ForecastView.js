@@ -10,7 +10,7 @@ const DEFAULT_PRODUCTS = [
   { sku: 'FOODS_2_001_CA_1', name: 'Product E (Foods Item 3)', category: 'FOODS', on_hand_stock: 640, reorder_point: 300, order_quantity: 120 }
 ];
 
-function ForecastView({ onTestInWhatIf }) {
+function ForecastView({ onTestInWhatIf, onNotify }) {
   const [products, setProducts] = useState(DEFAULT_PRODUCTS);
   const [selectedSku, setSelectedSku] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('ALL');
@@ -155,6 +155,15 @@ function ForecastView({ onTestInWhatIf }) {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    if (onNotify) {
+      onNotify({
+        severity: 'info',
+        title: 'Forecast CSV Exported',
+        message: `Downloaded ${currentProduct.name} (${period.replace('_', ' ')}) demand forecast.`,
+        targetTab: 'forecast',
+        sku: currentProduct.sku
+      });
+    }
   };
 
   // SVG Chart Geometry Calculations (Enlarged)

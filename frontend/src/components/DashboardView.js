@@ -298,22 +298,24 @@ function DashboardView({ setActiveTab, inventory = [], onAccelerateTo, onNotify 
           onClick={() => toggleSeverityWidget('Critical')}
           className="dashboard-card"
           style={{
-            padding: '10px 12px',
+            padding: '10px 14px',
             textAlign: 'left',
             cursor: 'pointer',
+            borderRadius: '12px',
             backgroundColor: severityFilter === 'Critical' ? '#fde9e4' : '#fff7f5',
-            borderColor: severityFilter === 'Critical' ? '#d9483b' : '#f3b8ac'
+            borderColor: severityFilter === 'Critical' ? '#d9483b' : '#f3b8ac',
+            transition: 'transform 0.15s ease, box-shadow 0.15s ease'
           }}
           title="Filter Critical stockout risks"
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: '10px', fontWeight: 800, color: '#963b2e', textTransform: 'uppercase' }}>Critical Risk</span>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#d9483b' }}></span>
+            <span style={{ fontSize: '10.5px', fontWeight: 800, color: '#963b2e', textTransform: 'uppercase' }}>Urgent Stockout</span>
+            <span style={{ fontSize: '14px' }}>🚨</span>
           </div>
           <div style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 800, color: '#963b2e', margin: '2px 0' }}>
             {summary.critical_count}
           </div>
-          <span style={{ fontSize: '10.5px', color: '#b44c3d' }}>Immediate stockout risk</span>
+          <span style={{ fontSize: '10.5px', color: '#b44c3d' }}>Needs order today</span>
         </button>
 
         <button
@@ -321,22 +323,24 @@ function DashboardView({ setActiveTab, inventory = [], onAccelerateTo, onNotify 
           onClick={() => toggleSeverityWidget('High')}
           className="dashboard-card"
           style={{
-            padding: '10px 12px',
+            padding: '10px 14px',
             textAlign: 'left',
             cursor: 'pointer',
+            borderRadius: '12px',
             backgroundColor: severityFilter === 'High' ? '#fff0d6' : '#fffaf0',
-            borderColor: severityFilter === 'High' ? '#e07b1a' : '#f2c480'
+            borderColor: severityFilter === 'High' ? '#e07b1a' : '#f2c480',
+            transition: 'transform 0.15s ease, box-shadow 0.15s ease'
           }}
           title="Filter High priority low-stock & delay risks"
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: '10px', fontWeight: 800, color: '#8f4f0c', textTransform: 'uppercase' }}>High Warning</span>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#e07b1a' }}></span>
+            <span style={{ fontSize: '10.5px', fontWeight: 800, color: '#8f4f0c', textTransform: 'uppercase' }}>Running Low</span>
+            <span style={{ fontSize: '14px' }}>⚠️</span>
           </div>
           <div style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 800, color: '#8f4f0c', margin: '2px 0' }}>
             {summary.high_count}
           </div>
-          <span style={{ fontSize: '10.5px', color: '#a56218' }}>Reorder / delay exposure</span>
+          <span style={{ fontSize: '10.5px', color: '#a56218' }}>Order soon to stay safe</span>
         </button>
 
         <button
@@ -344,22 +348,24 @@ function DashboardView({ setActiveTab, inventory = [], onAccelerateTo, onNotify 
           onClick={() => toggleSeverityWidget('Medium')}
           className="dashboard-card"
           style={{
-            padding: '10px 12px',
+            padding: '10px 14px',
             textAlign: 'left',
             cursor: 'pointer',
+            borderRadius: '12px',
             backgroundColor: severityFilter === 'Medium' ? '#fef3bd' : '#fefcf0',
-            borderColor: severityFilter === 'Medium' ? '#d9aa26' : '#ebd484'
+            borderColor: severityFilter === 'Medium' ? '#d9aa26' : '#ebd484',
+            transition: 'transform 0.15s ease, box-shadow 0.15s ease'
           }}
           title="Filter Medium risks (overstock / non-moving)"
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: '10px', fontWeight: 800, color: '#7d5f12', textTransform: 'uppercase' }}>Medium / Excess</span>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#d9aa26' }}></span>
+            <span style={{ fontSize: '10.5px', fontWeight: 800, color: '#7d5f12', textTransform: 'uppercase' }}>Overstocked</span>
+            <span style={{ fontSize: '14px' }}>📦</span>
           </div>
           <div style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 800, color: '#7d5f12', margin: '2px 0' }}>
             {summary.medium_count}
           </div>
-          <span style={{ fontSize: '10.5px', color: '#94731e' }}>{summary.non_moving_count} non-moving SKUs</span>
+          <span style={{ fontSize: '10.5px', color: '#94731e' }}>{summary.non_moving_count} slow-moving items</span>
         </button>
 
         <button
@@ -367,17 +373,19 @@ function DashboardView({ setActiveTab, inventory = [], onAccelerateTo, onNotify 
           onClick={() => toggleSeverityWidget('Low')}
           className="dashboard-card"
           style={{
-            padding: '10px 12px',
+            padding: '10px 14px',
             textAlign: 'left',
             cursor: 'pointer',
+            borderRadius: '12px',
             backgroundColor: severityFilter === 'Low' ? '#dcf0e1' : '#f5faf5',
-            borderColor: severityFilter === 'Low' ? '#4b7f52' : '#a9d9b7'
+            borderColor: severityFilter === 'Low' ? '#4b7f52' : '#a9d9b7',
+            transition: 'transform 0.15s ease, box-shadow 0.15s ease'
           }}
           title="Filter Healthy / Low risk SKUs"
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: '10px', fontWeight: 800, color: '#275d39', textTransform: 'uppercase' }}>OK / Healthy</span>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#4b7f52' }}></span>
+            <span style={{ fontSize: '10.5px', fontWeight: 800, color: '#275d39', textTransform: 'uppercase' }}>All Good</span>
+            <span style={{ fontSize: '14px' }}>✅</span>
           </div>
           <div style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 800, color: '#275d39', margin: '2px 0' }}>
             {summary.low_count}

@@ -2,6 +2,13 @@ import React, { useState, useEffect, useCallback } from 'react';
 
 export const TOUR_STEPS = [
   {
+    selector: '[data-tour="nav-dashboard"]',
+    tab: 'dashboard',
+    placement: 'right',
+    title: 'Risk Dashboard',
+    description: 'Get a quick health check of your inventory—spot urgent stockouts, low-stock warnings, and pending purchase requests.'
+  },
+  {
     selector: '[data-tour="nav-inventory"]',
     tab: 'inventory',
     placement: 'right',
@@ -42,6 +49,13 @@ export const TOUR_STEPS = [
     placement: 'right',
     title: 'Delay Recovery Plan',
     description: 'See how much to shift to your fast supplier during delivery delays and what the extra spend looks like.'
+  },
+  {
+    selector: '[data-tour="nav-reports"]',
+    tab: 'reports',
+    placement: 'right',
+    title: 'Reports & Exports',
+    description: 'Download CSV summaries of your forecasts, risk simulations, and inventory health for team reviews.'
   }
 ];
 
